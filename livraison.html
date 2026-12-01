@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livraison 7 Vallées — Pizza Family</title>
+<meta name="description" content="Le camion Pizza Family à Bouin-Plumoison : retrait sur place ou livraison dans tout le secteur des 7 Vallées.">
+<meta property="og:title" content="Livraison 7 Vallées — Pizza Family">
+<meta property="og:description" content="Le camion Pizza Family à Bouin-Plumoison : retrait sur place ou livraison dans tout le secteur des 7 Vallées.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,700;1,9..40,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HEADER FIXE
+     ════════════════════════════════════════ -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+
+    <!-- Gauche : logo + burger -->
+    <div class="header-left">
+      <a href="index.html" class="logo-box" aria-label="Pizza Family — Accueil">
+        <img src="img/logo.png" alt="Pizza Family Hersin" width="120" height="52">
+      </a>
+      <button class="burger-btn" id="burger-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Centre : navigation pill -->
+    <nav class="nav-pill" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+    <a href="livraison.html" aria-current="page">Livraison 7 Vallées</a>
+      <a href="kiosque.html">Kiosque</a>
+      <a href="distributeur.html">Distributeur</a>
+      <a href="appli.html">Appli</a>
+      <a href="evenementiel.html">Événementiel</a>
+      <a href="facebook.html">Facebook</a>
+    </nav>
+
+    <div></div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════
+     MENU MOBILE — panneau blanc gauche
+     ════════════════════════════════════════ -->
+<div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Menu de navigation">
+  <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu">✕</button>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="livraison.html" aria-current="page">Livraison 7 Vallées</a>
+    <a href="kiosque.html">Kiosque</a>
+    <a href="distributeur.html">Distributeur</a>
+    <a href="appli.html">Appli</a>
+    <a href="evenementiel.html">Événementiel</a>
+    <a href="facebook.html">Facebook</a>
+  </nav>
+  <div class="mobile-order-btn">
+    <a href="app.html" target="_blank" rel="noopener" class="btn-hero" style="width:100%;">Télécharger l'application</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     BANNIÈRE DE PAGE
+     ════════════════════════════════════════ -->
+<section class="page-hero" aria-label="Livraison 7 Vallées">
+  <div class="page-hero-bg" aria-hidden="true" style="background-image:url('img/voiturelivraison.jpg'); background-position:center 60%;"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="page-hero-content">
+    <nav class="page-hero-crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Livraison 7 Vallées</span></nav>
+    <h1 class="page-hero-title">Livraison 7 Vallées</h1>
+    <p class="page-hero-sub">Le camion Pizza Family : sur place à Bouin-Plumoison, ou livrée chez toi.</p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0,55 Q360,0 720,45 Q1080,90 1440,35 L1440,80 L0,80 Z" fill="#F5F5F2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     LIVRAISON 7 VALLÉES
+     ════════════════════════════════════════ -->
+<section class="livraison-section" id="livraison" aria-labelledby="livraison-title">
+  <div class="split-layout place-split">
+    <div class="section-header reveal">
+      <h2 class="section-title-italic" id="livraison-title">Au camion ou chez toi</h2>
+      <p class="section-lead">
+        Le camion Pizza Family est installé à Bouin-Plumoison : viens récupérer ta pizza
+        directement sur place, ou fais-toi livrer où que tu sois dans le secteur des 7 Vallées.
+      </p>
+      <ul class="split-points">
+        <li><span class="ic">🚚</span>Retrait sur place, directement au camion</li>
+        <li><span class="ic">🏠</span>Livraison à domicile dans les 7 Vallées</li>
+      </ul>
+    </div>
+
+    <div class="place-photo reveal">
+      <img src="img/camion.jpg" alt="Le camion Pizza Family à Bouin-Plumoison — retrait sur place ou livraison dans les 7 Vallées">
+      <span class="place-badge" data-place="livraison"><span class="dot"></span>Horaires</span>
+    </div>
+
+    <div class="place-info reveal">
+      <div class="place-meta">
+        <div class="place-contact">
+          <a href="https://www.google.com/maps/search/?api=1&query=Pizza+Family+247+Bis+Route+Nationale+Bouin-Plumoison" target="_blank" rel="noopener"><span class="ic">📍</span>247 Bis Route Nationale, 62140 Bouin-Plumoison</a>
+          <a href="tel:0368386262"><span class="ic">📞</span>03 68 38 62 62</a>
+        </div>
+        <div class="place-hours">
+          <p class="place-hours-title">Horaires d’ouverture</p>
+          <ul>
+            <li data-d="1"><span class="day">Lundi</span><span class="hrs">18:30 – 21:30</span></li>
+            <li data-d="2" class="closed"><span class="day">Mardi</span><span class="hrs">Fermé</span></li>
+            <li data-d="3" class="closed"><span class="day">Mercredi</span><span class="hrs">Fermé</span></li>
+            <li data-d="4"><span class="day">Jeudi</span><span class="hrs">18:30 – 21:30</span></li>
+            <li data-d="5"><span class="day">Vendredi</span><span class="hrs">18:30 – 21:30</span></li>
+            <li data-d="6"><span class="day">Samedi</span><span class="hrs">18:30 – 22:00</span></li>
+            <li data-d="0"><span class="day">Dimanche</span><span class="hrs">18:30 – 21:30</span></li>
+          </ul>
+        </div>
+        <div class="place-actions">
+          <a class="place-order" href="https://app.eatself.com/4690/carte/0" target="_blank" rel="noopener">Commander 🍕</a>
+          <a class="place-route" href="https://www.google.com/maps/search/?api=1&query=Pizza+Family+247+Bis+Route+Nationale+Bouin-Plumoison" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════ -->
+<footer class="site-footer" aria-labelledby="footer-heading">
+  <h2 id="footer-heading" class="sr-only">Pied de page Pizza Family</h2>
+
+  <div class="footer-grid">
+
+    <!-- Marque -->
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="img/logo.png" alt="Pizza Family Hersin" width="166" height="72">
+      </div>
+      <p class="footer-tagline">Événementiel, distributeur, kiosque et livraison. Pâte fraîche chaque matin, ingrédients qu'on choisit nous-mêmes, un four bien chaud.</p>
+      <div class="footer-social-row" aria-label="Réseaux sociaux">
+        <a href="https://www.facebook.com/p/Pizza-family-62-kiosque-Hersin-Coupigny-100049129222929/" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook — Le Kiosque" title="Facebook Le Kiosque">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/p/Pizza-Family-62-Camion--100063723422936/?locale=fr_FR" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook — Livraison 7 Vallées" title="Facebook Livraison 7 Vallées">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1UU9JMCPfv/?mibextid=wwXIfr&utm_source=chatgpt.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook — Distributeurs" title="Facebook Distributeurs">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+      <div style="margin-top:10px; font-size:11px; color:rgba(255,255,255,.6); line-height:1.6;">
+        <a href="https://www.facebook.com/p/Pizza-family-62-kiosque-Hersin-Coupigny-100049129222929/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">🏪 Kiosque</a> &nbsp;·&nbsp;
+        <a href="https://www.facebook.com/p/Pizza-Family-62-Camion--100063723422936/?locale=fr_FR" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">🚚 Livraison</a> &nbsp;·&nbsp;
+        <a href="https://www.facebook.com/share/1UU9JMCPfv/?mibextid=wwXIfr&utm_source=chatgpt.com" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">🍕 Distributeurs</a> &nbsp;·&nbsp;
+        <a href="facebook.html" style="color:rgba(255,255,255,.75);">Toutes nos pages →</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Découvrir</h4>
+      <ul>
+        <li><a href="livraison.html">Livraison 7 Vallées</a></li>
+        <li><a href="kiosque.html">Kiosque</a></li>
+        <li><a href="distributeur.html">Distributeur</a></li>
+        <li><a href="appli.html">Appli</a></li>
+        <li><a href="evenementiel.html">Événementiel</a></li>
+        <li><a href="facebook.html">Nos pages Facebook</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Nous trouver</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Pizza+Family+Rue+Victor+Hugo+Hersin-Coupigny" target="_blank" rel="noopener">🏪 Kiosque — Rue Victor Hugo, Hersin-Coupigny</a></li>
+        <li><a href="livraison.html">🚚 Camion — 247 Bis Route Nationale, Bouin-Plumoison</a></li>
+        <li><a href="tel:0368386262">📞 03 68 38 62 62</a></li>
+        <li><a href="mailto:pizzafamily62@gmail.com">✉️ pizzafamily62@gmail.com</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Pizza Family</h4>
+      <ul>
+        <li><a href="#">Notre histoire</a></li>
+        <li><a href="#">Fidélité</a></li>
+        <li><a href="#">Nos engagements</a></li>
+        <li><a href="#">Carrière</a></li>
+        <li><a href="evenementiel.html">Nous contacter</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Données personnelles</a>
+      <a href="#">Gérer mes cookies</a>
+      <a href="#">CGU</a>
+    </div>
+    <p class="footer-copy">© 2026 Pizza Family</p>
+  </div>
+
+  <div class="footer-health">
+    Pour votre santé, mangez au moins cinq fruits et légumes par jour.
+    <a href="https://www.mangerbouger.fr" target="_blank" rel="noopener noreferrer">www.mangerbouger.fr</a>
+  </div>
+
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
