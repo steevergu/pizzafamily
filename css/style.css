@@ -1345,3 +1345,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .tabbar.is-hinting a:nth-child(4) .tab-croquis { animation: tabHop 2.2s ease-in-out .42s infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .tabbar.is-hinting a .tab-croquis { animation: none !important; } }
+
+/* ---- Barre mobile : toutes les icônes en croquis, même encombrement ---- */
+@media (max-width: 899px) {
+  .tabbar .tab-croquis, .tabbar svg.croquis { width: 44px; height: 29px; margin-top: -4px; }
+  .tabbar svg.croquis { stroke-width: 1.45; flex: none; }
+  .tabbar a.tab-center svg.croquis { width: 40px; height: 34px; padding: 9.5px 6.5px; margin-top: -31px; stroke-width: 1.7; }
+  .tabbar.is-hinting a:nth-child(2) .tab-croquis { animation: tabHop 2.2s ease-in-out .14s infinite; }
+}
