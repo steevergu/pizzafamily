@@ -425,3 +425,23 @@ document.querySelectorAll('.social-arrow').forEach(function (arrow) {
     rail.scrollBy({ left: Number(arrow.dataset.dir) * rail.clientWidth * 0.7, behavior: 'smooth' });
   });
 });
+
+/* ── Mobile : invite à choisir une section, jusqu'au premier défilement ── */
+(function () {
+  var hint = document.querySelector('.tab-hint');
+  var bar = document.querySelector('.tabbar');
+  if (!hint || !bar || window.scrollY > 40) return;
+  function stop() {
+    hint.classList.remove('show');
+    bar.classList.remove('is-hinting');
+    clearTimeout(start);
+    window.removeEventListener('scroll', onScroll);
+  }
+  function onScroll() { if (window.scrollY > 40) stop(); }
+  var start = setTimeout(function () {
+    hint.classList.add('show');
+    bar.classList.add('is-hinting');
+  }, 900);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  bar.addEventListener('click', stop);
+})();
