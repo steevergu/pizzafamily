@@ -1311,3 +1311,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .page-hero { border-bottom: 3px solid #F5F5F2; margin-bottom: -1px; } /* aucun liseré sous la vague */
 .page-hero + .distrib-section { position: relative; }
+
+/* ---- Mobile : retour à l'accueil, en haut à droite (la barre du bas garde les 5 sections) ---- */
+.header-home { display: none; }
+@media (max-width: 899px) {
+  .header-home {
+    grid-column: 3; justify-self: end;
+    display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--white); color: var(--ink); font-size: 13px; font-weight: 800;
+    box-shadow: 0 4px 16px rgba(0,0,0,.22);
+  }
+  .header-home svg { width: 19px; height: 19px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
