@@ -1232,3 +1232,28 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   }
   .social-account { flex: 0 0 82%; max-width: 420px; scroll-snap-align: start; }
 }
+
+/* ============================================================
+   BARRE DE NAVIGATION MOBILE — fixe en bas (sous 900px, là où
+   le menu en pilule du haut n'est pas affiché)
+   ============================================================ */
+.tabbar { display: none; }
+@media (max-width: 899px) {
+  :root { --tabbar-h: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 450;
+    height: var(--tabbar-h); padding: 6px 4px env(safe-area-inset-bottom, 0px);
+    background: var(--white); box-shadow: 0 -6px 22px rgba(25,25,25,.14);
+  }
+  .tabbar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap;
+    border-radius: 14px;
+  }
+  .tabbar svg { width: 23px; height: 23px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current="page"] { background: var(--red); color: var(--white); }
+  .tabbar a[aria-current="page"] svg { stroke: var(--white); }
+  body { padding-bottom: var(--tabbar-h); }
+  .hero { min-height: calc(100dvh - var(--tabbar-h)); }
+}
