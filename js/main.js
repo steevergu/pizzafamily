@@ -201,6 +201,23 @@ var DISTRIBUTEURS = [
     return Math.max(2, cols) * 2;
   }
 
+  /* Mise en avant du distributeur le plus proche, une fois la position connue */
+  var nearEl = document.createElement('div');
+  nearEl.className = 'distrib-nearest';
+  nearEl.hidden = true;
+  nearEl.setAttribute('aria-live', 'polite');
+  listEl.parentNode.insertBefore(nearEl, listEl);
+
+  function showNearest(d) {
+    nearEl.hidden = !d || d.km == null;
+    if (nearEl.hidden) return;
+    var maps = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(d.lat + ',' + d.lng);
+    nearEl.innerHTML =
+      '<div><p>Le plus proche de toi</p><h3>' + d.nom + '</h3>' +
+      '<span>' + formatDist(d.km) + ' à vol d\'oiseau · ' + d.adr + '</span></div>' +
+      '<a href="' + maps + '" target="_blank" rel="noopener">Y aller →</a>';
+  }
+
   function render() {
     var q = (searchEl.value || '').trim().toLowerCase();
 
@@ -222,6 +239,8 @@ var DISTRIBUTEURS = [
         return x.km - y.km;
       });
     }
+
+    showNearest(userPos && items[0]);
 
     if (!items.length) {
       statusEl.textContent = '';
@@ -388,15 +407,21 @@ var DISTRIBUTEURS = [
   });
 })();
 
-/* ── Actu Facebook : onglets (visibles sur mobile) ── */
+/* ── Bouton de la bannière : descend au localisateur et lance la géolocalisation ── */
 (function () {
-  var tabs = document.querySelectorAll('.actu-tab');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
-      document.querySelectorAll('.actu-col').forEach(function (col) {
-        col.classList.toggle('is-active', col.dataset.actu === tab.dataset.actu);
-      });
-    });
+  var btn = document.getElementById('heroGeo');
+  var geo = document.getElementById('distribGeo');
+  if (!btn || !geo) return;
+  btn.addEventListener('click', function () {
+    document.getElementById('distributeur').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    geo.click();
   });
 })();
+
+/* ── Bloc Facebook : flèches de défilement ── */
+document.querySelectorAll('.social-arrow').forEach(function (arrow) {
+  arrow.addEventListener('click', function () {
+    var rail = arrow.closest('.social-section').querySelector('.social-scroll');
+    rail.scrollBy({ left: Number(arrow.dataset.dir) * rail.clientWidth * 0.7, behavior: 'smooth' });
+  });
+});
