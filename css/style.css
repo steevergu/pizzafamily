@@ -1301,3 +1301,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @keyframes hintArrow { 50% { transform: translateY(6px); } }
 @keyframes tabHop { 0%, 30%, 100% { transform: translateY(0); } 15% { transform: translateY(-9px) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .tabbar.is-hinting a svg, .tab-hint span { animation: none !important; } }
+
+/* ---- Carte du distributeur : remonte contre la vague et se fond dans le fond (aucune coupure) ---- */
+.distrib-section { padding-top: 0; }
+.distrib-finder { padding-top: 48px; }
+.map-bg, .map-pins {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 220px, #000 calc(100% - 140px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 220px, #000 calc(100% - 140px), transparent 100%);
+}
+.page-hero { border-bottom: 3px solid #F5F5F2; margin-bottom: -1px; } /* aucun liseré sous la vague */
+.page-hero + .distrib-section { position: relative; }
