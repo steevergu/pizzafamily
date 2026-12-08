@@ -1317,3 +1317,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* ---- Mobile : l'appli est regroupée dans Distributeur ---- */
 @media (min-width: 900px) { .app-promo-mobile { display: none; } }
 @media (max-width: 899px) { .site-footer li:has(> a[href="appli.html"]) { display: none; } }
+
+/* ---- Distributeur mobile : boutons App Store / Google Play dans la bannière ---- */
+.hero-stores { display: none; }
+@media (max-width: 899px) {
+  .hero-stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 340px; margin-top: 20px; }
+  .hero-stores p { grid-column: 1 / -1; color: var(--white); font-size: 14px; font-weight: 800; }
+  .hero-stores a { display: flex; align-items: center; min-height: 44px; }
+  .hero-stores img { width: 100%; height: auto; }
+}
