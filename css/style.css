@@ -1283,24 +1283,26 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     bottom: calc(var(--tabbar-h) + 38px);
     opacity: 0; transform: translate(-50%, 10px);
     transition: opacity .35s ease, transform .35s ease;
-    color: var(--white); font-size: 15px; font-weight: 800; font-style: italic; white-space: nowrap;
+    color: var(--white); font-size: 22px; font-weight: 800; font-style: italic; white-space: nowrap;
   }
   .tab-hint.show { opacity: 1; transform: translate(-50%, 0); }
   .tab-hint::before {
-    content: ''; position: absolute; z-index: -1; left: -20px; right: -20px; top: -9px; height: 40px;
+    content: ''; position: absolute; z-index: -1; left: -30px; right: -30px; top: -15px; height: 64px;
     background: var(--red); border-radius: 999px; box-shadow: 0 8px 22px rgba(0,0,0,.3);
+    border: 3px solid var(--white); animation: hintPulse 1.4s ease-out infinite;
   }
-  .tab-hint span { color: var(--red); font-size: 26px; line-height: 1; margin-top: 12px; animation: hintArrow 1s ease-in-out infinite; text-shadow: 0 0 8px #fff, 0 0 8px #fff; }
+  .tab-hint span { color: var(--white); font-weight: 800; font-size: 40px; line-height: 1; margin-top: 18px; animation: hintArrow 1s ease-in-out infinite; text-shadow: 0 0 10px var(--red), 0 0 4px var(--red); }
   .tabbar.is-hinting a svg { animation: tabHop 2.2s ease-in-out infinite; }
   .tabbar.is-hinting a:nth-child(2) svg { animation-delay: .14s; }
   .tabbar.is-hinting a:nth-child(3) svg { animation-delay: .28s; }
   .tabbar.is-hinting a:nth-child(4) svg { animation-delay: .42s; }
   .tabbar.is-hinting a:nth-child(5) svg { animation-delay: .56s; }
-  .hero .hero-content { padding-bottom: 112px; }
+  .hero .hero-content { padding-bottom: 158px; }
 }
+@keyframes hintPulse { 0% { box-shadow: 0 0 0 0 rgba(255,31,31,.75); } 100% { box-shadow: 0 0 0 18px rgba(255,31,31,0); } }
 @keyframes hintArrow { 50% { transform: translateY(6px); } }
 @keyframes tabHop { 0%, 30%, 100% { transform: translateY(0); } 15% { transform: translateY(-9px) scale(1.12); } }
-@media (prefers-reduced-motion: reduce) { .tabbar.is-hinting a svg, .tab-hint span { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tabbar.is-hinting a svg, .tab-hint span, .tab-hint::before { animation: none !important; } }
 
 /* ---- Carte du distributeur : remonte contre la vague et se fond dans le fond (aucune coupure) ---- */
 .distrib-section { padding-top: 0; }
