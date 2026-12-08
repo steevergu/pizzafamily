@@ -387,3 +387,16 @@ var DISTRIBUTEURS = [
     window.location.href = mailto;
   });
 })();
+
+/* ── Actu Facebook : onglets (visibles sur mobile) ── */
+(function () {
+  var tabs = document.querySelectorAll('.actu-tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+      document.querySelectorAll('.actu-col').forEach(function (col) {
+        col.classList.toggle('is-active', col.dataset.actu === tab.dataset.actu);
+      });
+    });
+  });
+})();
