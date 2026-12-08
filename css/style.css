@@ -1326,3 +1326,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .hero-stores a { display: flex; align-items: center; min-height: 44px; }
   .hero-stores img { width: 100%; height: auto; }
 }
+
+/* Distributeur mobile : bouton « Trouver le plus proche » centré */
+@media (max-width: 899px) { #heroGeo { display: table; margin-left: auto; margin-right: auto; } }
