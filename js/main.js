@@ -445,3 +445,29 @@ document.querySelectorAll('.social-arrow').forEach(function (arrow) {
   window.addEventListener('scroll', onScroll, { passive: true });
   bar.addEventListener('click', stop);
 })();
+
+/* ---- Recrutement : candidature envoyée par la messagerie du visiteur ---- */
+(function () {
+  var form = document.getElementById('jobForm');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    function v(n) { return form.elements[n].value.trim(); }
+    var body = [
+      'Nom : ' + v('nom'),
+      'Téléphone : ' + v('telephone'),
+      'Email : ' + v('email'),
+      'Ville : ' + (v('ville') || '-'),
+      'Poste souhaité : ' + v('poste'),
+      'Disponibilités : ' + (v('disponibilites') || '-'),
+      'Permis B : ' + (form.elements.permis.checked ? 'oui' : 'non'),
+      '',
+      v('message'),
+      '',
+      '(CV à joindre)'
+    ].join('\n');
+    window.location.href = 'mailto:pizzafamily62@gmail.com'
+      + '?subject=' + encodeURIComponent('Candidature - ' + v('poste') + ' - ' + v('nom'))
+      + '&body=' + encodeURIComponent(body);
+  });
+})();

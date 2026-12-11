@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recrutement — Rejoins l'équipe Pizza Family</title>
+<meta name="description" content="Postule chez Pizza Family : cuisine, kiosque, livraison. Envoie-nous ta candidature.">
+<meta property="og:title" content="Recrutement — Rejoins l'équipe Pizza Family">
+<meta property="og:description" content="Postule chez Pizza Family : cuisine, kiosque, livraison. Envoie-nous ta candidature.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,700;1,9..40,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HEADER FIXE
+     ════════════════════════════════════════ -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+
+    <!-- Gauche : logo + burger -->
+    <div class="header-left">
+      <a href="index.html" class="logo-box" aria-label="Pizza Family — Accueil">
+        <img src="img/logo.png" alt="Pizza Family Hersin" width="120" height="52">
+      </a>
+      <button class="burger-btn" id="burger-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Centre : navigation pill -->
+    <nav class="nav-pill" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+    <a href="livraison.html">Livraison 7 Vallées</a>
+      <a href="kiosque.html">Kiosque</a>
+      <a href="distributeur.html">Distributeur</a>
+      <a href="appli.html">Appli</a>
+      <a href="evenementiel.html">Événementiel</a>
+      <a href="recrutement.html" aria-current="page">Recrutement</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════
+     MENU MOBILE — panneau blanc gauche
+     ════════════════════════════════════════ -->
+<div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Menu de navigation">
+  <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu">✕</button>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="livraison.html">Livraison 7 Vallées</a>
+    <a href="kiosque.html">Kiosque</a>
+    <a href="distributeur.html">Distributeur</a>
+    <a href="evenementiel.html">Événementiel</a>
+    <a href="recrutement.html" aria-current="page">Recrutement</a>
+  </nav>
+  <div class="mobile-order-btn">
+    <a href="app.html" target="_blank" rel="noopener" class="btn-hero" style="width:100%;">Télécharger l'application</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     BANNIÈRE DE PAGE
+     ════════════════════════════════════════ -->
+<section class="page-hero" aria-label="Recrutement">
+  <div class="page-hero-bg" aria-hidden="true" style="background-image:url('img/kiosque.jpeg'); background-position:center 45%;"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="page-hero-content">
+    <h1 class="page-hero-title">Recrutement</h1>
+    <p class="page-hero-sub">Envie de mettre la main à la pâte ? Rejoins la famille.</p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0,55 Q360,0 720,45 Q1080,90 1440,35 L1440,80 L0,80 Z" fill="#F5F5F2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CANDIDATURE
+     ════════════════════════════════════════ -->
+<section class="evt-section" id="postuler" aria-labelledby="job-title">
+  <div class="evt-glow" aria-hidden="true"></div>
+  <div class="split-layout">
+    <div class="section-header reveal">
+      <h2 class="section-title-italic" id="job-title">Postule chez nous</h2>
+      <p class="section-lead">
+        En cuisine, au kiosque ou sur la route : présente-toi en quelques lignes,
+        même si tu n'as pas encore d'expérience dans la pizza.
+      </p>
+      <ul class="split-points">
+        <li><span class="ic">🍕</span>Pizzaiolo / pizzaiola</li>
+        <li><span class="ic">🏪</span>Vente et accueil au kiosque</li>
+        <li><span class="ic">🚚</span>Livraison et camion</li>
+      </ul>
+    </div>
+
+    <form class="evt-form reveal" id="jobForm">
+      <div class="evt-row">
+        <div class="evt-field">
+          <label for="jobName">Nom complet</label>
+          <input type="text" id="jobName" name="nom" required autocomplete="name">
+        </div>
+        <div class="evt-field">
+          <label for="jobPhone">Téléphone</label>
+          <input type="tel" id="jobPhone" name="telephone" required autocomplete="tel">
+        </div>
+      </div>
+      <div class="evt-row">
+        <div class="evt-field">
+          <label for="jobEmail">Email</label>
+          <input type="email" id="jobEmail" name="email" required autocomplete="email">
+        </div>
+        <div class="evt-field">
+          <label for="jobCity">Ville</label>
+          <input type="text" id="jobCity" name="ville" autocomplete="address-level2">
+        </div>
+      </div>
+      <div class="evt-field">
+        <label for="jobRole">Poste souhaité</label>
+        <select id="jobRole" name="poste">
+          <option>Candidature spontanée</option>
+          <option>Pizzaiolo / pizzaiola</option>
+          <option>Vente et accueil au kiosque</option>
+          <option>Livraison et camion</option>
+        </select>
+      </div>
+      <div class="evt-field">
+          <label for="jobDispo">Disponibilités</label>
+          <input type="text" id="jobDispo" name="disponibilites" placeholder="Ex. soirs et week-ends, dès janvier">
+        </div>
+      <label class="evt-checkbox">
+        <input type="checkbox" name="permis">
+        J'ai le permis B
+      </label>
+      <div class="evt-field">
+        <label for="jobMessage">Ton message</label>
+        <textarea id="jobMessage" name="message" placeholder="Parle-nous de toi : expérience, motivation…" required></textarea>
+      </div>
+      <button type="submit" class="evt-submit">Envoyer ma candidature →</button>
+      <p class="evt-note">Ta messagerie s'ouvre avec le message pré-rempli : <strong>ajoute ton CV en pièce jointe</strong> avant de l'envoyer. Tu peux aussi écrire directement à <a href="mailto:pizzafamily62@gmail.com">pizzafamily62@gmail.com</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════ -->
+<footer class="site-footer" aria-labelledby="footer-heading">
+  <h2 id="footer-heading" class="sr-only">Pied de page Pizza Family</h2>
+
+  <div class="footer-grid">
+
+    <!-- Marque -->
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="img/logo.png" alt="Pizza Family Hersin" width="166" height="72">
+      </div>
+      <p class="footer-tagline">Événementiel, distributeur, kiosque et livraison. Pâte fraîche chaque matin, ingrédients qu'on choisit nous-mêmes, un four bien chaud.</p>
+      <div class="footer-social-row" aria-label="Réseaux sociaux">
+        <a href="https://www.facebook.com/p/Pizza-family-62-kiosque-Hersin-Coupigny-100049129222929/" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook — Le Kiosque" title="Facebook Le Kiosque">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/p/Pizza-Family-62-Camion--100063723422936/?locale=fr_FR" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook — Livraison 7 Vallées" title="Facebook Livraison 7 Vallées">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1UU9JMCPfv/?mibextid=wwXIfr" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook — Distributeurs" title="Facebook Distributeurs">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+      <div style="margin-top:10px; font-size:11px; color:rgba(255,255,255,.6); line-height:1.6;">
+        <a href="https://www.facebook.com/p/Pizza-family-62-kiosque-Hersin-Coupigny-100049129222929/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">🏪 Kiosque</a> &nbsp;·&nbsp;
+        <a href="https://www.facebook.com/p/Pizza-Family-62-Camion--100063723422936/?locale=fr_FR" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">🚚 Livraison</a> &nbsp;·&nbsp;
+        <a href="https://www.facebook.com/share/1UU9JMCPfv/?mibextid=wwXIfr" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">🍕 Distributeurs</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Découvrir</h4>
+      <ul>
+        <li><a href="livraison.html">Livraison 7 Vallées</a></li>
+        <li><a href="kiosque.html">Kiosque</a></li>
+        <li><a href="distributeur.html">Distributeur</a></li>
+        <li><a href="appli.html">Appli</a></li>
+        <li><a href="evenementiel.html">Événementiel</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Nous trouver</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Pizza+Family+Rue+Victor+Hugo+Hersin-Coupigny" target="_blank" rel="noopener">🏪 Kiosque — Rue Victor Hugo, Hersin-Coupigny</a></li>
+        <li><a href="livraison.html">🚚 Camion — 247 Bis Route Nationale, Bouin-Plumoison</a></li>
+        <li><a href="tel:0368386262">📞 03 68 38 62 62</a></li>
+        <li><a href="mailto:pizzafamily62@gmail.com">✉️ pizzafamily62@gmail.com</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Pizza Family</h4>
+      <ul>
+        <li><a href="#">Notre histoire</a></li>
+        <li><a href="#">Fidélité</a></li>
+        <li><a href="#">Nos engagements</a></li>
+        <li><a href="recrutement.html">Recrutement</a></li>
+        <li><a href="evenementiel.html">Nous contacter</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Données personnelles</a>
+      <a href="#">Gérer mes cookies</a>
+      <a href="#">CGU</a>
+    </div>
+    <p class="footer-copy">© 2026 Pizza Family</p>
+  </div>
+
+  <div class="footer-health">
+    Pour votre santé, mangez au moins cinq fruits et légumes par jour.
+    <a href="https://www.mangerbouger.fr" target="_blank" rel="noopener noreferrer">www.mangerbouger.fr</a>
+  </div>
+
+</footer>
+
+<!-- Barre de navigation mobile -->
+<nav class="tabbar" aria-label="Accès rapide">
+  <a href="index.html"><svg class="croquis" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 18.5Q10 12 15.5 4.6Q21 10.5 27 17.6M15.2 4.4Q26 5.2 37 7.4Q41 13 45 18.2Q36 18.4 27 17.4M2.8 19.2L5 18M7 16.8Q6.6 27 7.2 36.4Q16 36.8 24.6 36.2Q24.2 26 24.4 16M24.6 36.2Q33 35 41.6 33.6Q41.9 26 41.4 18.6M12.4 36.4Q12 30 12.5 25.6Q15.6 25.2 18.8 25.6Q19.2 31 18.8 36.3M29 22.4L36.6 21.8L36.8 27.8L29.2 28.6ZM32.8 22.2L33 28.2M33 7V3.2L36.4 3.8L36.2 7.4M13 14.6Q15.6 12.8 18 14.8Q17.8 18.4 15.4 18.6Q12.8 18.4 13 14.6M27.5 33L31 30M32 33.6L37.6 29M37 33L40.4 30.2M30 10L33 15M35 9.6L39.4 16"/></svg><span>Accueil</span></a>
+  <a href="livraison.html"><img class="tab-croquis" src="img/croquis-camion-rouge.png" width="44" height="29" alt=""><span>Livraison</span></a>
+  <a class="tab-center" href="distributeur.html"><svg class="croquis" viewBox="0 0 48 40" aria-hidden="true"><path d="M6 6.4Q13 3.4 20 2.6Q31 3 43 4.8L42.6 8.4Q31 7.6 20.4 7.8L6.3 9.8ZM20.2 2.8L20.4 7.8M10 9.6Q9.6 22 10.2 34.4L20 38Q30 37.8 39.4 36.6Q39.8 22 39.3 8.2M20 8Q19.6 24 20.1 37.8M23 12.6L31.6 12.4L31.8 24.4L23.2 24.8ZM34.2 13.4H36.8M34.2 17H36.8M34.4 20.6L36.6 20.4M23.4 28.4Q30 25.6 37 28L31 36.2ZM12 14L17.6 11.4M12 19.4L17.8 16.4M12.2 25L17.8 22M12.2 30.4L18 27.6M13.4 34L17.8 32.4"/><circle cx="28.6" cy="29.8" r="1.1"/><circle cx="32.4" cy="29.6" r="1.1"/></svg><span>Distributeur</span></a>
+  <a href="kiosque.html"><img class="tab-croquis" src="img/croquis-kiosque-rouge.png" width="44" height="31" alt=""><span>Kiosque</span></a>
+  <a href="evenementiel.html"><svg class="croquis" viewBox="0 0 48 40" aria-hidden="true"><path d="M8.4 8.6Q23 7 39.6 7.8Q40.6 22 39.8 36Q25 37.4 9 36.6Q7.6 23 8.4 8.6M39.8 8L42.6 10.4Q43.4 23 42.4 34.4L39.8 36M8.4 15.6Q24 14.6 40 15M15 4Q14.4 8 15.2 11.4M23.8 3.4Q23.4 7.4 24 11M33 3.8Q32.6 7.6 33.2 11.2M10.6 14L14 10.4M17 14L20 10M26 13.8L29.6 9.6M35 13.6L38 10.2"/><circle cx="24" cy="25.6" r="7.4"/><path d="M24 25.6L24.2 18.4M24 25.6L30.2 29.4M24 25.6L17.8 29.6M12 20.6H14.6M12 31.6H14.4M33.8 20.4H36.2M33.8 31.8H36"/><circle cx="20.8" cy="23" r="1.1"/><circle cx="27.4" cy="23.2" r="1.1"/><circle cx="24" cy="29.8" r="1.1"/></svg><span>Événement</span></a>
+</nav>
+
+<script src="js/main.js?v=4"></script>
+</body>
+</html>

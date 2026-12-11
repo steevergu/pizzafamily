@@ -1353,3 +1353,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .tabbar a.tab-center svg.croquis { width: 40px; height: 34px; padding: 9.5px 6.5px; margin-top: -31px; stroke-width: 1.7; }
   .tabbar.is-hinting a:nth-child(2) .tab-croquis { animation: tabHop 2.2s ease-in-out .14s infinite; }
 }
+
+/* ---- Recrutement ---- */
+.evt-field select {
+  font: inherit; font-size: 16px; color: var(--ink); width: 100%; min-height: 46px;
+  padding: 10px 14px; border: 1.5px solid rgba(25,25,25,.14); border-radius: 12px; background: var(--cream);
+}
+.evt-field select:focus { border-color: var(--red); }
+.evt-note a { text-decoration: underline; }
+.job-band { background: var(--cream); padding: 20px 24px 80px; text-align: center; }
+.job-band .section-lead { margin: 0 auto 24px; }
+@media (min-width: 900px) and (max-width: 1180px) { .nav-pill a { padding-left: 9px; padding-right: 9px; font-size: 12px; } }
+.job-band .section-title-italic { margin-bottom: 16px; }
+.job-band { position: relative; z-index: 2; margin-bottom: -3px; } /* recouvre la jonction avec la vague */
