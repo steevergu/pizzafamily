@@ -472,11 +472,3 @@ document.querySelectorAll('.social-arrow').forEach(function (arrow) {
       + '&body=' + encodeURIComponent(body);
   });
 })();
-
-/* ---- Recrutement : nom du fichier choisi ---- */
-document.querySelectorAll('.job-upload input').forEach(function (input) {
-  input.addEventListener('change', function () {
-    var span = input.parentNode.querySelector('[data-file]');
-    span.textContent = input.files[0] ? '✓ ' + input.files[0].name : 'Ajouter un fichier';
-  });
-});
