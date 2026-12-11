@@ -1366,3 +1366,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (min-width: 900px) and (max-width: 1180px) { .nav-pill a { padding-left: 9px; padding-right: 9px; font-size: 12px; } }
 .job-band .section-title-italic { margin-bottom: 16px; }
 .job-band { position: relative; z-index: 2; margin-bottom: -3px; } /* recouvre la jonction avec la vague */
+
+.job-file input { cursor: pointer; }
+.job-file input::file-selector-button { font: 700 13px var(--font-b); color: var(--white); background: var(--red); border: 0; border-radius: 999px; padding: 8px 14px; margin-right: 10px; cursor: pointer; }
+.job-file p { font-size: 12.5px; color: var(--ink-70); line-height: 1.45; }

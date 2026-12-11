@@ -464,7 +464,8 @@ document.querySelectorAll('.social-arrow').forEach(function (arrow) {
       '',
       v('message'),
       '',
-      '(CV à joindre)'
+      'Fichiers à joindre à cet email : ' + (Array.from(form.querySelectorAll('input[type="file"]'))
+        .map(function (i) { return i.files[0] && i.files[0].name; }).filter(Boolean).join(', ') || 'CV et lettre de motivation')
     ].join('\n');
     window.location.href = 'mailto:pizzafamily62@gmail.com'
       + '?subject=' + encodeURIComponent('Candidature - ' + v('poste') + ' - ' + v('nom'))
