@@ -1361,11 +1361,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .evt-field select:focus { border-color: var(--red); }
 .evt-note a { text-decoration: underline; }
-.job-band { background: var(--cream); padding: 20px 24px 80px; text-align: center; }
-.job-band .section-lead { margin: 0 auto 24px; }
 @media (min-width: 900px) and (max-width: 1180px) { .nav-pill a { padding-left: 9px; padding-right: 9px; font-size: 12px; } }
-.job-band .section-title-italic { margin-bottom: 16px; }
-.job-band { position: relative; z-index: 2; margin-bottom: -3px; } /* recouvre la jonction avec la vague */
 
 
 
@@ -1387,3 +1383,25 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .job-file input::file-selector-button { font: 700 13px var(--font-b); color: var(--white); background: var(--red); border: 0; border-radius: 999px; padding: 8px 14px; margin-right: 10px; cursor: pointer; }
 .job-file p { font-size: 12.5px; color: var(--ink-70); line-height: 1.45; }
 @media (max-width: 899px) { .header-home svg { width: 24px; height: 20px; stroke-width: 2.8; } } /* maison au même trait que la barre */
+
+/* ---- Accueil : affiche « On recrute » ---- */
+.job-band { position: relative; z-index: 2; overflow: hidden; background: var(--cream); padding: 24px 0 72px; margin-bottom: -3px; }
+.job-ribbon { width: 106%; margin: 0 -3% -22px; transform: rotate(-2deg); position: relative; z-index: 2; background: var(--red); color: var(--white); overflow: hidden; box-shadow: 0 8px 20px rgba(25,25,25,.16); }
+.job-ribbon div { display: flex; width: max-content; animation: jobScroll 40s linear infinite; }
+.job-ribbon p { display: flex; align-items: center; gap: 22px; padding: 11px 11px; white-space: nowrap; font-family: var(--font-d); font-size: 20px; letter-spacing: 1px; text-transform: uppercase; }
+.job-ribbon i { font-style: normal; font-size: 14px; }
+@keyframes jobScroll { to { transform: translateX(-50%); } }
+.job-poster { width: calc(100% - 32px); max-width: 1040px; margin: 0 auto; display: grid; justify-items: center; gap: 8px; padding: 56px 24px 36px; text-align: center; color: var(--white); background: radial-gradient(70% 70% at 15% 15%, rgba(255,31,31,.35), transparent 70%), var(--ink); border-radius: 30px; }
+.job-art svg { width: 190px; height: 190px; fill: none; stroke: var(--white); stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; animation: jobBob 4s ease-in-out infinite; }
+@keyframes jobBob { 50% { transform: translateY(-8px) rotate(2deg); } }
+.job-text h2 { font-family: var(--font-d); font-weight: 400; font-size: clamp(46px, 8vw, 92px); line-height: 1; }
+.job-hand { font-family: 'Caveat', cursive; font-size: 26px; line-height: 1.15; margin-top: 10px; color: rgba(255,255,255,.88); }
+.job-text ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 26px; }
+.job-text li { padding: 10px 16px; border-radius: 999px; border: 2px dashed rgba(255,255,255,.5); font-weight: 800; font-size: 14px; }
+@media (min-width: 800px) {
+  .job-poster { grid-template-columns: 0.8fr 1.2fr; align-items: center; justify-items: start; text-align: left; padding: 64px 56px 48px; }
+  .job-art { justify-self: center; }
+  .job-art svg { width: 300px; height: 300px; }
+  .job-text ul { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .job-ribbon div, .job-art svg { animation: none; } }
