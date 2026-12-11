@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,700;1,9..40,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 
@@ -85,93 +85,80 @@
 </section>
 
 <!-- ════════════════════════════════════════
-     LES POSTES
-     ════════════════════════════════════════ -->
-<section class="job-roles" aria-labelledby="roles-title">
-  <div class="job-wrap">
-    <h2 class="section-title-italic" id="roles-title">Deux façons de nous rejoindre</h2>
-    <div class="job-grid">
-      <article class="job-role reveal">
-        <img src="img/distributeur.png" alt="Un distributeur de pizzas Pizza Family">
-        <h3>Au labo</h3>
-        <p>Tu prépares les pizzas qui garnissent nos distributeurs.</p>
-      </article>
-      <article class="job-role reveal">
-        <img src="img/voiturelivraison.jpg" alt="La voiture de livraison Pizza Family">
-        <h3>En livraison, le soir</h3>
-        <p>Tu assures le service du soir et tu livres les pizzas chez les clients.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════
      CANDIDATURE
      ════════════════════════════════════════ -->
-<section class="job-apply" id="postuler" aria-labelledby="job-title">
-  <div class="job-wrap job-narrow">
-    <h2 class="section-title-italic" id="job-title">Postule</h2>
-    <form id="jobForm">
-      <fieldset>
-        <legend><span>1</span>Le poste</legend>
-        <div class="job-choices">
-          <label><input type="radio" name="poste" value="Au labo" checked><span>Au labo</span></label>
-          <label><input type="radio" name="poste" value="Livraison le soir"><span>Livraison le soir</span></label>
-          <label><input type="radio" name="poste" value="Les deux"><span>Les deux</span></label>
-        </div>
-        <div class="evt-field">
-          <label for="jobDispo">Tes disponibilités</label>
-          <input type="text" id="jobDispo" name="disponibilites" placeholder="Ex. soirs et week-ends, dès janvier">
-        </div>
-        <label class="evt-checkbox"><input type="checkbox" name="permis"> J'ai le permis B</label>
-      </fieldset>
+<section class="evt-section" id="postuler" aria-labelledby="job-title">
+  <div class="evt-glow" aria-hidden="true"></div>
+  <div class="split-layout">
+    <div class="section-header reveal">
+      <h2 class="section-title-italic" id="job-title">Postule chez nous</h2>
+      <p class="section-lead">
+        En grande partie au labo, pour préparer les pizzas de nos distributeurs,
+        et le soir en service de livraison.
+      </p>
+      <ul class="split-points">
+        <li><span class="ic">🍕</span>Au labo : les pizzas des distributeurs</li>
+        <li><span class="ic">🚚</span>Le soir : service de livraison</li>
+      </ul>
+      <div class="job-photos">
+        <img src="img/distributeur.png" alt="Un distributeur de pizzas Pizza Family">
+        <img src="img/voiturelivraison.jpg" alt="La voiture de livraison Pizza Family">
+      </div>
+    </div>
 
-      <fieldset>
-        <legend><span>2</span>Toi</legend>
-        <div class="evt-row">
-          <div class="evt-field">
+    <form class="evt-form reveal" id="jobForm">
+      <div class="evt-row">
+        <div class="evt-field">
           <label for="jobName">Nom complet</label>
           <input type="text" id="jobName" name="nom" required autocomplete="name">
         </div>
-          <div class="evt-field">
+        <div class="evt-field">
           <label for="jobPhone">Téléphone</label>
           <input type="tel" id="jobPhone" name="telephone" required autocomplete="tel">
         </div>
-        </div>
-        <div class="evt-row">
-          <div class="evt-field">
+      </div>
+      <div class="evt-row">
+        <div class="evt-field">
           <label for="jobEmail">Email</label>
           <input type="email" id="jobEmail" name="email" required autocomplete="email">
         </div>
-          <div class="evt-field">
+        <div class="evt-field">
           <label for="jobCity">Ville</label>
           <input type="text" id="jobCity" name="ville" autocomplete="address-level2">
         </div>
+      </div>
+      <div class="evt-field">
+        <label for="jobRole">Poste souhaité</label>
+        <select id="jobRole" name="poste">
+          <option>Au labo</option>
+          <option>Livraison le soir</option>
+          <option>Les deux</option>
+        </select>
+      </div>
+      <div class="evt-field">
+          <label for="jobDispo">Disponibilités</label>
+          <input type="text" id="jobDispo" name="disponibilites" placeholder="Ex. soirs et week-ends, dès janvier">
         </div>
-      </fieldset>
-
-      <fieldset>
-        <legend><span>3</span>Tes documents</legend>
-        <div class="evt-row">
-          <div class="job-upload">
+      <label class="evt-checkbox">
+        <input type="checkbox" name="permis">
+        J'ai le permis B
+      </label>
+      <div class="evt-field job-file">
+        <label for="jobCv">Ton CV</label>
         <input type="file" id="jobCv" name="cv" accept=".pdf,.doc,.docx,image/*">
-        <label for="jobCv"><strong>Ton CV</strong><span data-file>Ajouter un fichier</span></label>
         <p>« Grand mangeur de pizzas » compte comme une compétence. 🍕</p>
       </div>
-          <div class="job-upload">
+      <div class="evt-field job-file">
+        <label for="jobLetter">Ta lettre de motivation</label>
         <input type="file" id="jobLetter" name="lettre_de_motivation" accept=".pdf,.doc,.docx,image/*">
-        <label for="jobLetter"><strong>Ta lettre de motivation</strong><span data-file>Ajouter un fichier</span></label>
-        <p>Écrite avec ChatGPT ? S'il reste « Voici ta lettre de motivation ! » en haut, on saura. 🤖</p>
+        <p>Écrite avec ChatGPT ? On ne dira rien… mais s'il reste « Voici ta lettre de motivation ! » en haut, on saura. 🤖</p>
       </div>
-        </div>
-        <div class="evt-field">
-          <label for="jobMessage">Un mot pour nous (facultatif)</label>
-          <textarea id="jobMessage" name="message" placeholder="Ton expérience, ta motivation…"></textarea>
-        </div>
-      </fieldset>
-
+      <div class="evt-field">
+        <label for="jobMessage">Ton message</label>
+        <textarea id="jobMessage" name="message" placeholder="Parle-nous de toi : expérience, motivation…" required></textarea>
+      </div>
       <button type="submit" class="evt-submit">Envoyer ma candidature →</button>
-      <p class="evt-note">Ta messagerie s'ouvre avec le message prêt. <strong>Joins ton CV et ta lettre à l'email</strong> avant de l'envoyer à <a href="mailto:pizzafamily62@gmail.com">pizzafamily62@gmail.com</a>.</p>
+      <p class="evt-note">Ta messagerie s'ouvre avec le message pré-rempli. <strong>Les fichiers ne partent pas tout seuls : joins ton CV et ta lettre à l'email</strong> avant de l'envoyer à <a href="mailto:pizzafamily62@gmail.com">pizzafamily62@gmail.com</a>.</p>
     </form>
   </div>
 </section>
