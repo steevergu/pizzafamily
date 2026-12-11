@@ -1386,3 +1386,4 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .job-file input { cursor: pointer; }
 .job-file input::file-selector-button { font: 700 13px var(--font-b); color: var(--white); background: var(--red); border: 0; border-radius: 999px; padding: 8px 14px; margin-right: 10px; cursor: pointer; }
 .job-file p { font-size: 12.5px; color: var(--ink-70); line-height: 1.45; }
+@media (max-width: 899px) { .header-home svg { width: 24px; height: 20px; stroke-width: 2.8; } } /* maison au même trait que la barre */
