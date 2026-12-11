@@ -1342,7 +1342,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* ---- Barre mobile : croquis du kiosque à la place de l'icône ---- */
 @media (max-width: 899px) {
   .tabbar .tab-croquis { display: block; flex: none; width: 44px; height: 28px; object-fit: contain; margin-top: -5px; } /* même encombrement que les icônes de 23px */
-  .tabbar.is-hinting a:nth-child(4) .tab-croquis { animation: tabHop 2.2s ease-in-out .42s infinite; }
+  .tabbar.is-hinting a:nth-child(2) .tab-croquis { animation: tabHop 2.2s ease-in-out .14s infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .tabbar.is-hinting a .tab-croquis { animation: none !important; } }
 
@@ -1351,7 +1351,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .tabbar .tab-croquis, .tabbar svg.croquis { width: 44px; height: 29px; margin-top: -4px; }
   .tabbar svg.croquis { stroke-width: 1.45; flex: none; }
   .tabbar a.tab-center svg.croquis { width: 40px; height: 34px; padding: 9.5px 6.5px; margin-top: -31px; stroke-width: 1.7; }
-  .tabbar.is-hinting a:nth-child(2) .tab-croquis { animation: tabHop 2.2s ease-in-out .14s infinite; }
+  .tabbar.is-hinting a:nth-child(1) .tab-croquis { animation: tabHop 2.2s ease-in-out infinite; }
 }
 
 /* ---- Recrutement ---- */
@@ -1397,11 +1397,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (max-width: 480px) { .job-choices { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 8px; } .job-choices span { display: grid; place-items: center; height: 100%; padding: 12px 6px; text-align: center; font-size: 13px; } }
 @media (min-width: 700px) { .job-role { display: flex; flex-direction: column; } .job-role img { margin-top: auto; } } /* photos alignées */
 
-/* ---- Barre mobile à 6 entrées : les deux côtés du Distributeur ont la même largeur, il reste au centre ---- */
+
+/* ---- Mobile : retour à l'accueil, en haut à droite ---- */
+.header-home { display: none; }
 @media (max-width: 899px) {
-  .tabbar { grid-template-columns: minmax(0,3fr) minmax(0,3fr) 68px minmax(0,1.85fr) minmax(0,2.35fr) minmax(0,1.8fr); }
-  .tabbar a { font-size: 10.5px; min-width: 0; }
-  .tabbar a:not(.tab-center) svg.croquis, .tabbar a:not(.tab-center) .tab-croquis { max-width: 100%; }
-  .tabbar.is-hinting a:nth-child(6) svg { animation-delay: .7s; }
+  .header-home {
+    grid-column: 3; justify-self: end;
+    display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--white); color: var(--ink); font-size: 13px; font-weight: 800;
+    box-shadow: 0 4px 16px rgba(0,0,0,.22);
+  }
+  .header-home svg { width: 19px; height: 19px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 }
-@media (max-width: 360px) { .tabbar a { font-size: 8.8px; } .tabbar { padding-left: 2px; padding-right: 2px; } }
