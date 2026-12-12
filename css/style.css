@@ -1721,3 +1721,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .page-hero.page-hero--cadre { min-height: min(max(560px, 48vw), calc(100svh / var(--z, 1) - 40px), 700px); }
   .page-hero--cadre .page-hero-content { padding-bottom: 76px; }
 }
+
+/* Kiosque : le pizzaiolo, à la même échelle que les hôtesses */
+.place-photo > img.hotesse.pizzaiolo { width: 46%; right: -18px; bottom: -36px; }
+@media (min-width: 900px) { .place-photo > img.hotesse.pizzaiolo { width: 47%; right: -31%; bottom: -40px; } }
