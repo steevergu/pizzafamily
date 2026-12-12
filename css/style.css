@@ -1753,3 +1753,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .tabbar a:nth-child(5) svg { animation-delay: .56s; }
 }
 @media (prefers-reduced-motion: reduce) { .tabbar a svg { animation: none; } }
+
+/* Mobile : la bannière animée (logo + rayons) prend tout l'écran à l'arrivée */
+@media (max-width: 899px) {
+  .hero.hero-visuel { min-height: calc(100vh - var(--tabbar-h)); min-height: calc(100svh - var(--tabbar-h)); padding-top: 0; }
+  .hero-visuel::after { display: none; }
+  .hero-visuel .hero-wave { margin-top: auto; }
+  .hero-visuel .hero-logo { width: min(74vw, 44svh); top: 45%; }
+  .hero-visuel .hero-rayons { width: max(190vw, 112svh); top: 45%; }
+  .hero-visuel .hero-bg::after { height: 20%; }
+}
