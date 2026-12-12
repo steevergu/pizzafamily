@@ -53,7 +53,8 @@ button { font-family: var(--font-b); cursor: pointer; }
   background-image: radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.30) 0%, transparent 65%);
 }
 .deco-float {
-  position: absolute;
+  position: absolute; line-height: 1;
+  translate: -50% 0;
   animation: emojiBob 6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -63,43 +64,23 @@ button { font-family: var(--font-b); cursor: pointer; }
 }
 .app-hero .deco-emoji {
   display: inline-block;
-  font-size: 42px; opacity: .38;
+  font-size: var(--s); opacity: .7;
   filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
-  will-change: transform;
 }
-.deco-float.e1 { top: 6%;  left: 7%; }
-.deco-float.e2 { top: 12%; right: 9%; }
-.deco-float.e3 { bottom: 9%;  left: 9%; }
-.deco-float.e4 { bottom: 14%; right: 7%; }
-.deco-float.e5 { top: 44%; left: 3%; }
-.deco-float.e6 { top: 38%; right: 3%; }
-.deco-float.e7 { top: 26%; left: 16%; }
-.deco-float.e8 { bottom: 30%; right: 18%; }
-.deco-float.e9 { top: 4%;  left: 42%; }
-.deco-float.e10 { bottom: 4%; right: 40%; }
-.deco-float.e11 { top: 58%; left: 22%; }
-.deco-float.e12 { top: 62%; right: 22%; }
-.deco-float.e1 { animation-delay: 0s; }
-.deco-float.e2 { animation-delay: .8s; }
-.deco-float.e3 { animation-delay: 1.6s; }
-.deco-float.e4 { animation-delay: 2.4s; }
-.deco-float.e5 { animation-delay: .4s; }
-.deco-float.e6 { animation-delay: 1.2s; }
-.deco-float.e7 { animation-delay: 2s; }
-.deco-float.e8 { animation-delay: 2.8s; }
-.deco-float.e9 { animation-delay: .6s; }
-.deco-float.e10 { animation-delay: 1.4s; }
-.deco-float.e11 { animation-delay: 2.2s; }
-.deco-float.e12 { animation-delay: 3s; }
+.chorizo { display: block; width: 1em; height: 1em; }
+@media (max-width: 899px) {
+  .deco-float.wide { display: none; }
+  .app-hero .deco-emoji { font-size: calc(var(--s) * .7); }
+}
 .app-hero > *:not(.deco-float) { position: relative; z-index: 2; }
 
 .app-logo-wrap {
-  width: 96px; height: 96px; border-radius: 26px;
+  width: clamp(150px, min(14vw, 24vh), 260px); aspect-ratio: 1; border-radius: 26%;
   background: var(--white);
   box-shadow: 0 12px 32px rgba(0,0,0,.35);
   display: flex; align-items: center; justify-content: center;
-  padding: 12px;
-  margin-bottom: 22px;
+  padding: 16px;
+  margin-bottom: 28px;
 }
 .app-logo {
   width: 100%; height: 100%;
@@ -107,19 +88,19 @@ button { font-family: var(--font-b); cursor: pointer; }
 }
 
 .app-title {
-  font-family: var(--font-b); font-weight: 800; font-style: italic;
-  font-size: clamp(28px, 7.5vw, 44px); line-height: 1.08;
+  font-family: var(--font-d); font-weight: 400;
+  font-size: clamp(46px, min(6vw, 10.5vh), 112px); line-height: 1.05; letter-spacing: 1px;
   color: var(--white);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   width: 100%;
-  max-width: 420px;
+  text-shadow: 0 4px 18px rgba(0,0,0,.2);
 }
 
 .app-sub {
-  font-size: 15px; color: rgba(255,255,255,.75);
-  max-width: 340px;
-  margin: 0 auto 34px;
-  line-height: 1.6;
+  font-size: clamp(18px, min(1.5vw, 2.7vh), 28px); font-weight: 500; color: var(--white);
+  max-width: 28em;
+  margin: 0 auto 38px;
+  line-height: 1.55;
 }
 
 /* ---- BADGES ---- */
@@ -131,7 +112,7 @@ button { font-family: var(--font-b); cursor: pointer; }
 }
 .store-badge {
   display: block;
-  width: min(168px, 60vw);
+  width: clamp(210px, 17vw, 300px);
   line-height: 0;
   transition: transform .15s;
 }
@@ -142,7 +123,7 @@ button { font-family: var(--font-b); cursor: pointer; }
 .app-toast {
   position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
   background: var(--white); color: var(--ink);
-  font-size: 14px; font-weight: 700;
+  font-size: 16px; font-weight: 700;
   padding: 14px 22px; border-radius: 999px;
   box-shadow: 0 12px 30px rgba(0,0,0,.25);
   opacity: 0; pointer-events: none;
@@ -160,18 +141,32 @@ button { font-family: var(--font-b); cursor: pointer; }
 <body>
 
 <section class="app-hero">
-  <span class="deco-float e1" aria-hidden="true"><span class="deco-emoji" style="font-size:56px; transform:rotate(-18deg);">🍕</span></span>
-  <span class="deco-float e2" aria-hidden="true"><span class="deco-emoji" style="font-size:36px; transform:rotate(12deg);">🍅</span></span>
-  <span class="deco-float e3" aria-hidden="true"><span class="deco-emoji" style="font-size:48px; transform:rotate(10deg);">🍕</span></span>
-  <span class="deco-float e4" aria-hidden="true"><span class="deco-emoji" style="font-size:62px; transform:rotate(-10deg);">🍕</span></span>
-  <span class="deco-float e5" aria-hidden="true"><span class="deco-emoji" style="font-size:32px; transform:rotate(-25deg);">🫒</span></span>
-  <span class="deco-float e6" aria-hidden="true"><span class="deco-emoji" style="font-size:32px; transform:rotate(20deg);">🍄</span></span>
-  <span class="deco-float e7" aria-hidden="true"><span class="deco-emoji" style="font-size:28px; transform:rotate(8deg);">🫒</span></span>
-  <span class="deco-float e8" aria-hidden="true"><span class="deco-emoji" style="font-size:34px; transform:rotate(-14deg);">🍅</span></span>
-  <span class="deco-float e9" aria-hidden="true"><span class="deco-emoji" style="font-size:26px; transform:rotate(16deg);">🍄</span></span>
-  <span class="deco-float e10" aria-hidden="true"><span class="deco-emoji" style="font-size:44px; transform:rotate(-8deg);">🍕</span></span>
-  <span class="deco-float e11" aria-hidden="true"><span class="deco-emoji" style="font-size:28px; transform:rotate(22deg);">🫒</span></span>
-  <span class="deco-float e12" aria-hidden="true"><span class="deco-emoji" style="font-size:30px; transform:rotate(-16deg);">🍅</span></span>
+  <span class="deco-float" style="left:7%; top:6%; animation-delay:0.0s;" aria-hidden="true"><span class="deco-emoji" style="--s:76px; transform:rotate(-18deg);">🍕</span></span>
+  <span class="deco-float wide" style="left:30%; top:11%; animation-delay:0.4s;" aria-hidden="true"><span class="deco-emoji" style="--s:50px; transform:rotate(12deg);">🍅</span></span>
+  <span class="deco-float" style="left:43%; top:4%; animation-delay:0.8s;" aria-hidden="true"><span class="deco-emoji" style="--s:48px; transform:rotate(-10deg);"><svg class="chorizo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#b3261a" stroke="#6e150e" stroke-width="3"/><g fill="#f6d2bd"><circle cx="13" cy="14" r="2.8"/><circle cx="26" cy="12" r="2"/><circle cx="24" cy="23" r="3.2"/><circle cx="12" cy="27" r="2"/><circle cx="31" cy="26" r="1.7"/><circle cx="20" cy="31" r="1.5"/></g></svg></span></span>
+  <span class="deco-float wide" style="left:64%; top:9%; animation-delay:1.2s;" aria-hidden="true"><span class="deco-emoji" style="--s:58px; transform:rotate(14deg);">🧀</span></span>
+  <span class="deco-float wide" style="left:80%; top:5%; animation-delay:1.6s;" aria-hidden="true"><span class="deco-emoji" style="--s:46px; transform:rotate(16deg);">🍄</span></span>
+  <span class="deco-float" style="left:90%; top:13%; animation-delay:2.0s;" aria-hidden="true"><span class="deco-emoji" style="--s:64px; transform:rotate(12deg);">🍕</span></span>
+  <span class="deco-float wide" style="left:4%; top:27%; animation-delay:2.4s;" aria-hidden="true"><span class="deco-emoji" style="--s:56px; transform:rotate(-12deg);">🧀</span></span>
+  <span class="deco-float wide" style="left:17%; top:22%; animation-delay:2.8s;" aria-hidden="true"><span class="deco-emoji" style="--s:54px; transform:rotate(18deg);"><svg class="chorizo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#b3261a" stroke="#6e150e" stroke-width="3"/><g fill="#f6d2bd"><circle cx="13" cy="14" r="2.8"/><circle cx="26" cy="12" r="2"/><circle cx="24" cy="23" r="3.2"/><circle cx="12" cy="27" r="2"/><circle cx="31" cy="26" r="1.7"/><circle cx="20" cy="31" r="1.5"/></g></svg></span></span>
+  <span class="deco-float wide" style="left:27%; top:34%; animation-delay:0.0s;" aria-hidden="true"><span class="deco-emoji" style="--s:40px; transform:rotate(-20deg);">🍄</span></span>
+  <span class="deco-float wide" style="left:76%; top:26%; animation-delay:0.4s;" aria-hidden="true"><span class="deco-emoji" style="--s:56px; transform:rotate(-14deg);">🍅</span></span>
+  <span class="deco-float wide" style="left:92%; top:33%; animation-delay:0.8s;" aria-hidden="true"><span class="deco-emoji" style="--s:48px; transform:rotate(10deg);">🧀</span></span>
+  <span class="deco-float wide" style="left:5%; top:47%; animation-delay:1.2s;" aria-hidden="true"><span class="deco-emoji" style="--s:60px; transform:rotate(8deg);"><svg class="chorizo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#b3261a" stroke="#6e150e" stroke-width="3"/><g fill="#f6d2bd"><circle cx="13" cy="14" r="2.8"/><circle cx="26" cy="12" r="2"/><circle cx="24" cy="23" r="3.2"/><circle cx="12" cy="27" r="2"/><circle cx="31" cy="26" r="1.7"/><circle cx="20" cy="31" r="1.5"/></g></svg></span></span>
+  <span class="deco-float wide" style="left:20%; top:50%; animation-delay:1.6s;" aria-hidden="true"><span class="deco-emoji" style="--s:52px; transform:rotate(24deg);">🍕</span></span>
+  <span class="deco-float wide" style="left:94%; top:51%; animation-delay:2.0s;" aria-hidden="true"><span class="deco-emoji" style="--s:46px; transform:rotate(18deg);">🍅</span></span>
+  <span class="deco-float wide" style="left:80%; top:46%; animation-delay:2.4s;" aria-hidden="true"><span class="deco-emoji" style="--s:50px; transform:rotate(-16deg);"><svg class="chorizo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#b3261a" stroke="#6e150e" stroke-width="3"/><g fill="#f6d2bd"><circle cx="13" cy="14" r="2.8"/><circle cx="26" cy="12" r="2"/><circle cx="24" cy="23" r="3.2"/><circle cx="12" cy="27" r="2"/><circle cx="31" cy="26" r="1.7"/><circle cx="20" cy="31" r="1.5"/></g></svg></span></span>
+  <span class="deco-float wide" style="left:12%; top:66%; animation-delay:2.8s;" aria-hidden="true"><span class="deco-emoji" style="--s:58px; transform:rotate(-8deg);">🍄</span></span>
+  <span class="deco-float wide" style="left:26%; top:73%; animation-delay:0.0s;" aria-hidden="true"><span class="deco-emoji" style="--s:50px; transform:rotate(20deg);">🧀</span></span>
+  <span class="deco-float wide" style="left:91%; top:68%; animation-delay:0.4s;" aria-hidden="true"><span class="deco-emoji" style="--s:60px; transform:rotate(14deg);"><svg class="chorizo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#b3261a" stroke="#6e150e" stroke-width="3"/><g fill="#f6d2bd"><circle cx="13" cy="14" r="2.8"/><circle cx="26" cy="12" r="2"/><circle cx="24" cy="23" r="3.2"/><circle cx="12" cy="27" r="2"/><circle cx="31" cy="26" r="1.7"/><circle cx="20" cy="31" r="1.5"/></g></svg></span></span>
+  <span class="deco-float wide" style="left:76%; top:70%; animation-delay:0.8s;" aria-hidden="true"><span class="deco-emoji" style="--s:54px; transform:rotate(-22deg);">🍕</span></span>
+  <span class="deco-float" style="left:4%; top:84%; animation-delay:1.2s;" aria-hidden="true"><span class="deco-emoji" style="--s:58px; transform:rotate(-10deg);">🍅</span></span>
+  <span class="deco-float" style="left:17%; top:88%; animation-delay:1.6s;" aria-hidden="true"><span class="deco-emoji" style="--s:66px; transform:rotate(10deg);">🍕</span></span>
+  <span class="deco-float" style="left:34%; top:91%; animation-delay:2.0s;" aria-hidden="true"><span class="deco-emoji" style="--s:50px; transform:rotate(-14deg);">🍄</span></span>
+  <span class="deco-float wide" style="left:52%; top:87%; animation-delay:2.4s;" aria-hidden="true"><span class="deco-emoji" style="--s:56px; transform:rotate(22deg);"><svg class="chorizo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#b3261a" stroke="#6e150e" stroke-width="3"/><g fill="#f6d2bd"><circle cx="13" cy="14" r="2.8"/><circle cx="26" cy="12" r="2"/><circle cx="24" cy="23" r="3.2"/><circle cx="12" cy="27" r="2"/><circle cx="31" cy="26" r="1.7"/><circle cx="20" cy="31" r="1.5"/></g></svg></span></span>
+  <span class="deco-float" style="left:66%; top:92%; animation-delay:2.8s;" aria-hidden="true"><span class="deco-emoji" style="--s:58px; transform:rotate(-8deg);">🧀</span></span>
+  <span class="deco-float wide" style="left:80%; top:85%; animation-delay:0.0s;" aria-hidden="true"><span class="deco-emoji" style="--s:48px; transform:rotate(16deg);">🍅</span></span>
+  <span class="deco-float" style="left:90%; top:89%; animation-delay:0.4s;" aria-hidden="true"><span class="deco-emoji" style="--s:72px; transform:rotate(-12deg);">🍕</span></span>
   <div class="app-logo-wrap">
     <img class="app-logo" src="img/logo.png" alt="Pizza Family">
   </div>
