@@ -1443,3 +1443,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .place-order, .place-route, #distribGeo, .distrib-finder button { font-family: var(--font-d); font-weight: 400; font-style: normal; letter-spacing: .8px; }
 .place-order, .place-route { font-size: 16px; }
 @media (max-width: 420px) { .page-hero-title { font-size: clamp(38px, 11.5vw, 48px); } }
+
+/* ---- Pied de page lisible : noir de la charte, texte blanc, liseré rouge ---- */
+.site-footer { background: var(--ink); border-top: 4px solid var(--red); }
+.social-section { border-bottom: 0; margin-bottom: 0; padding-bottom: 56px; }
+.social-wave.bottom { display: none; }
+.footer-tagline, .footer-col li a, .footer-health a { color: #fff; font-size: 15px; }
+.footer-col h4 { font-size: 18px; color: #fff; }
+.footer-legal a, .footer-copy, .footer-health { color: rgba(255,255,255,.8); font-size: 13px; }
+.footer-brand div[style] { font-size: 13px !important; }
+.footer-brand div[style], .footer-brand div[style] a { color: #fff !important; }
+.footer-social-link { background: var(--red); }
+.footer-social-link:hover { background: var(--white); color: var(--red); }
+.footer-col li a:hover, .footer-legal a:hover { text-decoration: underline; }
