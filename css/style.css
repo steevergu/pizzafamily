@@ -1826,3 +1826,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @keyframes halo { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .etincelles { display: none; } }
 @media (min-width: 900px) { .page-hero--devanture .page-hero-title { width: min-content; max-width: none; } }
+
+/* Accueil « On recrute » : le pizzaiolo est plus élancé, on ajuste la largeur pour garder la hauteur du bloc */
+.job-band .job-mascotte img { width: min(150px, 44vw); }
+@media (min-width: 900px) { .job-band .job-mascotte img { width: 200px; } }
+@media (min-width: 900px) { .job-band .job-poster { padding-top: 42px; } }
