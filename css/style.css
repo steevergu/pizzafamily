@@ -1737,3 +1737,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* Accents des grands titres (é) : un peu de place au-dessus pour qu'iPhone ne les rogne pas */
 .section-title-italic, .page-hero-title { padding-top: .12em; margin-top: -.12em; }
+
+/* Page Hersin : le chef dépasse de la bannière, à droite */
+#kiosque > .chef-coeur { position: absolute; z-index: 4; right: 6px; top: -108px; width: 112px; height: auto; pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(25,25,25,.3)); }
+.kiosque-section { position: relative; }
+@media (min-width: 900px) { #kiosque > .chef-coeur { right: 13%; top: -190px; width: clamp(200px, 20vw, 290px); } }
