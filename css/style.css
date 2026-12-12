@@ -1615,8 +1615,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* ---- Grands écrans : le contenu des sections grandit comme la bannière d'accueil ---- */
 @media (min-width: 1600px) {
-  .split-layout, .app-promo-inner, .distrib-inner, .job-poster { zoom: 1.14; }
+  .split-layout, .app-promo-inner, .distrib-inner, .job-poster { zoom: 1.06; }
 }
 @media (min-width: 1850px) {
-  .split-layout, .app-promo-inner, .distrib-inner, .job-poster { zoom: 1.2; }
+  .split-layout, .app-promo-inner, .distrib-inner, .job-poster { zoom: 1.1; }
 }
