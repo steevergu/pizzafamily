@@ -1840,14 +1840,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (min-width: 1350px) and (max-width: 1599px) { #kiosque > .chef-coeur.duo { top: -276px; } }
 /* Hersin : « Ton kiosque à Hersin » descend sous le duo, quelle que soit la taille d'écran */
 @media (min-width: 900px) {
-  #kiosque { --duo-w: clamp(240px, 22vw, 340px); --duo-top: -250px; }
+  #kiosque { --duo-w: clamp(270px, 25vw, 385px); --duo-top: -250px; }
   #kiosque > .chef-coeur.duo { width: var(--duo-w); top: var(--duo-top); }
   #kiosque > .split-layout { margin-top: max(0px, calc(var(--duo-w) * 1.12 + var(--duo-top) - 20px)); }
 }
-@media (min-width: 900px) and (max-width: 1150px) { #kiosque { --duo-w: 230px; --duo-top: -192px; } }
+@media (min-width: 900px) and (max-width: 1150px) { #kiosque { --duo-w: 260px; --duo-top: -192px; } }
 @media (min-width: 1350px) and (max-width: 1599px) { #kiosque { --duo-top: -276px; } }
 /* Hersin téléphone : comme sur ordinateur, le duo à gauche sous le titre */
 @media (max-width: 899px) {
-  #kiosque > .chef-coeur.duo { left: 14px; right: auto; top: -68px; width: clamp(160px, 46vw, 210px); }
-  #kiosque > .split-layout { margin-top: max(0px, calc(clamp(160px, 46vw, 210px) * 1.12 - 102px)); }
+  #kiosque > .chef-coeur.duo { left: 14px; right: auto; top: -68px; width: clamp(185px, 54vw, 245px); }
+  #kiosque > .split-layout { margin-top: max(0px, calc(clamp(185px, 54vw, 245px) * 1.12 - 102px)); }
 }
