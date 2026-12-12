@@ -1552,3 +1552,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* téléphone juste sous le bouton Commander, donc avant les horaires */
 .section-header .order-phone { margin-top: 16px; }
+
+/* Commander : même largeur que l'encadré téléphone, et plus imposant */
+.section-header .order-main { display: flex; width: 100%; min-height: 84px; padding: 20px 32px; border-radius: 22px; font-size: 30px; line-height: 1; }
+.section-header .order-phone { width: 100%; }
