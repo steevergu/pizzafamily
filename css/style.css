@@ -1768,3 +1768,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .job-mascotte img { display: block; width: min(200px, 56vw); height: auto; margin: 0 auto;
   filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 24px rgba(255,31,31,.45)); }
 @media (min-width: 900px) { .job-mascotte img { width: 270px; margin-bottom: -24px; } }
+
+/* Accueil : bloc « On recrute » un peu plus compact */
+.job-band .job-mascotte img { width: min(170px, 48vw); }
+@media (min-width: 900px) {
+  .job-band .job-poster { max-width: 760px; padding-top: 28px; padding-bottom: 28px; column-gap: 24px; }
+  .job-band .job-mascotte img { width: 220px; margin-bottom: -28px; }
+  .job-band .job-text h2 { font-size: clamp(34px, 3.8vw, 52px); }
+  .job-band .job-text li { font-size: 12px; padding: 5px 9px; }
+  .job-band .job-text ul { gap: 6px; }
+}
