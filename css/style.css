@@ -1690,3 +1690,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .place-photo > img.hotesse:not(.livreuse) { right: -50%; }
   .place-photo > img.hotesse.livreuse { right: -38%; }
 }
+/* mascotte « cœur » : image plus haute, on la réduit pour garder la hauteur du bloc */
+.job-hotesse img { width: min(220px, 60vw); }
+@media (min-width: 900px) { .job-hotesse img { width: 100%; max-width: 340px; } }
