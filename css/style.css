@@ -1405,3 +1405,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .job-text ul { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .job-ribbon div, .job-art svg { animation: none; } }
+
+/* ---- Grands écrans : tout le site grandit en proportion (portable 13" et mobile inchangés) ---- */
+@media (min-width: 1600px) { :root { --z: 1.15; } }
+@media (min-width: 1850px) { :root { --z: 1.35; } }
+@media (min-width: 2400px) { :root { --z: 1.7; } }
+@media (min-width: 3200px) { :root { --z: 2.2; } }
+@media (min-width: 1600px) {
+  html { zoom: var(--z); }
+  .hero { min-height: calc(100dvh / var(--z)); } /* les hauteurs d'écran ne doivent pas être agrandies deux fois */
+  .page-hero { min-height: clamp(380px, calc(58vh / var(--z)), 540px); }
+}
