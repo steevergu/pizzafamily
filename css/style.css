@@ -1541,3 +1541,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .camion-spots b { display: block; font-family: var(--font-d); font-weight: 400; font-size: 18px; letter-spacing: .6px; color: var(--red); }
 .camion-spots .place-route { flex: none; padding: 10px 20px; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); }
 .camion-spots .place-route:hover { background: var(--ink); color: #fff; }
+
+/* Kiosque : itinéraire seul, sur toute la largeur */
+#kiosque .place-actions .place-route { flex: 1; justify-content: center; text-align: center; border: 2px solid var(--ink); border-radius: 999px; padding: 14px 20px; color: var(--ink); }
+#kiosque .place-actions .place-route:hover { background: var(--ink); color: #fff; }
+#kiosque .place-actions { margin-top: 16px; }
