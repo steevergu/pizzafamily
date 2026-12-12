@@ -1662,3 +1662,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* Bandeau penché entier : on réserve la hauteur prise par l'inclinaison (≈ 1,9 % de la largeur de chaque côté) */
 .job-hero .job-ribbon { margin-bottom: calc(1.9vw + 12px); }
 .job-band { padding-top: calc(1.9vw + 16px); }
+
+/* Hôtesse à la place du croquis ; à droite sur ordinateur, ses mains présentent le texte */
+.job-hotesse img { display: block; width: min(260px, 70vw); height: auto; margin: 0 auto;
+  filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 28px rgba(255,31,31,.45)); }
+@media (min-width: 900px) {
+  .job-hero .job-poster { grid-template-columns: 1.2fr 0.8fr; }
+  .job-hero .job-hotesse { order: 2; }
+  .job-hotesse img { width: 100%; max-width: 420px; }
+}
+@media (min-width: 900px) {
+  .job-hero .job-poster { max-width: 1100px; grid-template-columns: 1.15fr 1fr; }
+  .job-hero .job-hotesse { justify-self: stretch; }
+  .job-hotesse img { max-width: 460px; }
+}
