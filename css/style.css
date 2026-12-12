@@ -1676,3 +1676,5 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .job-hero .job-hotesse { justify-self: stretch; }
   .job-hotesse img { max-width: 460px; }
 }
+.place-photo > img.hotesse.livreuse { width: 52%; }
+@media (min-width: 900px) { .place-photo > img.hotesse.livreuse { width: 54%; right: -138px; bottom: -40px; } }
