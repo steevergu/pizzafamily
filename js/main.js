@@ -164,7 +164,16 @@ var DISTRIBUTEURS = [
   { nom: 'Distributeur Nœux-les-Mines', ville: 'Nœux-les-Mines', cp: '62290', adr: '49 Route Nationale, 62290 Nœux-les-Mines', lat: 50.48435, lng: 2.65883 },
   { nom: 'Distributeur Verquin', ville: 'Verquin', cp: '62131', adr: 'Place Roger Salengro, 62131 Verquin', lat: 50.50037, lng: 2.63676 },
   { nom: 'Distributeur Béthune – Liebaut', ville: 'Béthune', cp: '62400', adr: '99 Rue du Bois Dérodé, 62400 Béthune', lat: 50.51767, lng: 2.63041 },
-  { nom: 'Distributeur Béthune – Rue de Lille', ville: 'Béthune', cp: '62400', adr: '918 Rue de Lille, 62400 Béthune', lat: 50.52398, lng: 2.65368 }
+  { nom: 'Distributeur Béthune – Rue de Lille', ville: 'Béthune', cp: '62400', adr: '918 Rue de Lille, 62400 Béthune', lat: 50.52398, lng: 2.65368 },
+
+  /* --- Prochaines installations (modèle à remplir) ---
+     Quand la machine est posée : remplace la ligne par nom, ville, cp, adr, lat, lng
+     comme au-dessus, et supprime « bientot: true ». */
+  { nom: 'Nouveau distributeur', ville: '', cp: '', adr: 'Adresse à venir', lat: null, lng: null, bientot: true },
+  { nom: 'Nouveau distributeur', ville: '', cp: '', adr: 'Adresse à venir', lat: null, lng: null, bientot: true },
+  { nom: 'Nouveau distributeur', ville: '', cp: '', adr: 'Adresse à venir', lat: null, lng: null, bientot: true },
+  { nom: 'Nouveau distributeur', ville: '', cp: '', adr: 'Adresse à venir', lat: null, lng: null, bientot: true },
+  { nom: 'Nouveau distributeur', ville: '', cp: '', adr: 'Adresse à venir', lat: null, lng: null, bientot: true }
 ];
 
 (function () {
@@ -256,7 +265,8 @@ var DISTRIBUTEURS = [
       statusEl.textContent = items.length + ' distributeur' + (items.length > 1 ? 's' : '') + ' trouvé' +
         (items.length > 1 ? 's' : '') + ' pour « ' + q + ' ».';
     } else {
-      statusEl.textContent = items.length + ' distributeurs ouverts 24h/24. ' +
+      var ouverts = items.filter(function (d) { return !d.bientot; }).length;
+      statusEl.textContent = ouverts + ' distributeurs ouverts 24h/24. ' +
         'Clique sur « Autour de moi » pour voir les plus proches.';
     }
 
@@ -285,7 +295,9 @@ var DISTRIBUTEURS = [
           '<span class="distrib-tag">Chaude en 3 min</span>' +
           '<span class="distrib-tag">CB &amp; sans contact</span>' +
         '</div>' +
-        '<a class="distrib-route" href="' + maps + '" target="_blank" rel="noopener">Itinéraire →</a>' +
+        (d.bientot
+          ? '<span class="soon-badge">Bientôt</span>'
+          : '<a class="distrib-route" href="' + maps + '" target="_blank" rel="noopener">Itinéraire →</a>') +
       '</article>';
     }).join('');
     listEl.__shownCount = shown.length;
