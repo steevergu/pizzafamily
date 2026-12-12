@@ -1612,3 +1612,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (min-width: 1600px) {
   .hero-visuel .hero-logo { width: min(36%, calc(64vh / var(--z, 1))); }
 }
+
+/* ---- Grands écrans : le contenu des sections grandit comme la bannière d'accueil ---- */
+@media (min-width: 1600px) {
+  .split-layout, .app-promo-inner, .distrib-inner, .job-poster { zoom: 1.14; }
+}
+@media (min-width: 1850px) {
+  .split-layout, .app-promo-inner, .distrib-inner, .job-poster { zoom: 1.2; }
+}
