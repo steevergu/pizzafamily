@@ -137,35 +137,34 @@
                  pas trié par distance.
    ============================================================ */
 var DISTRIBUTEURS = [
-  /* --- ⚠ EMPLACEMENTS PROVISOIRES — À CONFIRMER PAR LE CLIENT ⚠ ---
-     Communes réelles du secteur avec coordonnées de centre-ville, mises ici
-     pour visualiser et tester la section avec un volume réaliste.
-     AVANT MISE EN LIGNE : confirmer quelles communes ont réellement un
-     distributeur, puis remplacer "adr" par l'adresse exacte (rue + n°)
-     et "lat"/"lng" par les coordonnées du distributeur lui-même. */
-  { nom: 'Distributeur Béthune',              ville: 'Béthune',              cp: '62400', adr: 'Béthune (62400)',              lat: 50.5303, lng: 2.6407 },
-  { nom: 'Distributeur Bruay-la-Buissière',   ville: 'Bruay-la-Buissière',   cp: '62700', adr: 'Bruay-la-Buissière (62700)',   lat: 50.4839, lng: 2.5470 },
-  { nom: 'Distributeur Nœux-les-Mines',       ville: 'Nœux-les-Mines',       cp: '62290', adr: 'Nœux-les-Mines (62290)',       lat: 50.4797, lng: 2.6636 },
-  { nom: 'Distributeur Barlin',               ville: 'Barlin',               cp: '62620', adr: 'Barlin (62620)',               lat: 50.4553, lng: 2.6144 },
-  { nom: 'Distributeur Bully-les-Mines',      ville: 'Bully-les-Mines',      cp: '62160', adr: 'Bully-les-Mines (62160)',      lat: 50.4453, lng: 2.7256 },
-  { nom: 'Distributeur Sains-en-Gohelle',     ville: 'Sains-en-Gohelle',     cp: '62114', adr: 'Sains-en-Gohelle (62114)',     lat: 50.4425, lng: 2.6889 },
-  { nom: 'Distributeur Houdain',              ville: 'Houdain',              cp: '62150', adr: 'Houdain (62150)',              lat: 50.4544, lng: 2.5406 },
-  { nom: 'Distributeur Divion',               ville: 'Divion',               cp: '62460', adr: 'Divion (62460)',               lat: 50.4692, lng: 2.5111 },
-  { nom: 'Distributeur Auchel',               ville: 'Auchel',               cp: '62260', adr: 'Auchel (62260)',               lat: 50.5050, lng: 2.4736 },
-  { nom: 'Distributeur Lillers',              ville: 'Lillers',              cp: '62190', adr: 'Lillers (62190)',              lat: 50.5631, lng: 2.4842 },
-  { nom: 'Distributeur Isbergues',            ville: 'Isbergues',            cp: '62330', adr: 'Isbergues (62330)',            lat: 50.6236, lng: 2.4553 },
-  { nom: 'Distributeur Aire-sur-la-Lys',      ville: 'Aire-sur-la-Lys',      cp: '62120', adr: 'Aire-sur-la-Lys (62120)',      lat: 50.6383, lng: 2.3969 },
-  { nom: 'Distributeur Beuvry',               ville: 'Beuvry',               cp: '62660', adr: 'Beuvry (62660)',               lat: 50.5233, lng: 2.6867 },
-  { nom: 'Distributeur Vermelles',            ville: 'Vermelles',            cp: '62980', adr: 'Vermelles (62980)',            lat: 50.4767, lng: 2.7561 },
-  { nom: 'Distributeur Douvrin',              ville: 'Douvrin',              cp: '62138', adr: 'Douvrin (62138)',              lat: 50.5081, lng: 2.8264 },
-  { nom: 'Distributeur Liévin',               ville: 'Liévin',               cp: '62800', adr: 'Liévin (62800)',               lat: 50.4222, lng: 2.7761 },
-  { nom: 'Distributeur Lens',                 ville: 'Lens',                 cp: '62300', adr: 'Lens (62300)',                 lat: 50.4292, lng: 2.8318 },
-  { nom: 'Distributeur Carvin',               ville: 'Carvin',               cp: '62220', adr: 'Carvin (62220)',               lat: 50.4936, lng: 2.9578 },
-  { nom: 'Distributeur Hénin-Beaumont',       ville: 'Hénin-Beaumont',       cp: '62110', adr: 'Hénin-Beaumont (62110)',       lat: 50.4139, lng: 2.9522 },
-  { nom: 'Distributeur Arras',                ville: 'Arras',                cp: '62000', adr: 'Arras (62000)',                lat: 50.2910, lng: 2.7778 },
-  { nom: 'Distributeur Saint-Pol-sur-Ternoise', ville: 'Saint-Pol-sur-Ternoise', cp: '62130', adr: 'Saint-Pol-sur-Ternoise (62130)', lat: 50.3800, lng: 2.3372 },
-  { nom: 'Distributeur Fruges',               ville: 'Fruges',               cp: '62310', adr: 'Fruges (62310)',               lat: 50.5122, lng: 2.1339 },
-  { nom: 'Distributeur Montreuil-sur-Mer',    ville: 'Montreuil-sur-Mer',    cp: '62170', adr: 'Montreuil-sur-Mer (62170)',    lat: 50.4650, lng: 1.7639 }
+  /* Adresses fournies par le client, classées d'ouest en est depuis Aubin-Saint-Vaast.
+     lat / lng : position approchée, utilisée seulement pour le tri « autour de moi ».
+     L'itinéraire Google Maps part de l'adresse écrite. */
+  { nom: 'Distributeur Aubin-Saint-Vaast', ville: 'Aubin-Saint-Vaast', cp: '62140', adr: '253 Route Nationale, 62140 Aubin-Saint-Vaast', lat: 50.39113, lng: 1.97368 },
+  { nom: 'Distributeur Hesdin-la-Forêt', ville: 'Hesdin-la-Forêt', cp: '62140', adr: '11 Avenue de Boulogne, 62140 Hesdin-la-Forêt', lat: 50.3715, lng: 2.02984 },
+  { nom: 'Distributeur Le Boisle', ville: 'Le Boisle', cp: '80150', adr: '48 Route Nationale, 80150 Le Boisle', lat: 50.2737, lng: 1.98608 },
+  { nom: 'Distributeur Fontaine-l’Étalon', ville: 'Fontaine-l’Étalon', cp: '62390', adr: 'Arrêt de bus de la mairie, Rue Principale, 62390 Fontaine-l’Étalon', lat: 50.30492, lng: 2.06394 },
+  { nom: 'Distributeur Le Parcq', ville: 'Le Parcq', cp: '62770', adr: '22 Route Nationale, 62770 Le Parcq', lat: 50.37868, lng: 2.09782 },
+  { nom: 'Distributeur Auchy-lès-Hesdin', ville: 'Auchy-lès-Hesdin', cp: '62770', adr: '2 Rue d’Hesdin, 62770 Auchy-lès-Hesdin', lat: 50.39648, lng: 2.103 },
+  { nom: 'Distributeur Blangy-sur-Ternoise', ville: 'Blangy-sur-Ternoise', cp: '62770', adr: 'Place du Maréchal Leclerc, 62770 Blangy-sur-Ternoise', lat: 50.42264, lng: 2.17069 },
+  { nom: 'Distributeur Anvin', ville: 'Anvin', cp: '62134', adr: 'Rue d’Hesdin, 62134 Anvin', lat: 50.44731, lng: 2.24803 },
+  { nom: 'Distributeur Humières', ville: 'Humières', cp: '62130', adr: '62 Route Nationale, 62130 Humières', lat: 50.39152, lng: 2.21 },
+  { nom: 'Distributeur Boubers-sur-Canche', ville: 'Boubers-sur-Canche', cp: '62270', adr: '18 Rue d’Hesdin, 62270 Boubers-sur-Canche', lat: 50.28909, lng: 2.23117 },
+  { nom: 'Distributeur Frévent', ville: 'Frévent', cp: '62270', adr: '224 Rue d’Hesdin, 62270 Frévent', lat: 50.27819, lng: 2.28076 },
+  { nom: 'Distributeur Ramecourt', ville: 'Ramecourt', cp: '62130', adr: '670 Rue d’Hesdin, 62130 Ramecourt', lat: 50.37465, lng: 2.31259 },
+  { nom: 'Distributeur Bailleul-aux-Cornailles', ville: 'Bailleul-aux-Cornailles', cp: '62127', adr: '1 Rue Haute, 62127 Bailleul-aux-Cornailles', lat: 50.37102, lng: 2.44384 },
+  { nom: 'Distributeur La Thieuloye', ville: 'La Thieuloye', cp: '62130', adr: '41 Rue du 8 Mai, 62130 La Thieuloye', lat: 50.41448, lng: 2.42527 },
+  { nom: 'Distributeur Pernes', ville: 'Pernes', cp: '62550', adr: 'Éléphant Bleu, Avenue du Président Kennedy, 62550 Pernes', lat: 50.48341, lng: 2.40398 },
+  { nom: 'Distributeur Floringhem', ville: 'Floringhem', cp: '62550', adr: '2 Rue Amand Montois, 62550 Floringhem', lat: 50.49708, lng: 2.42587 },
+  { nom: 'Distributeur Auchel', ville: 'Auchel', cp: '62260', adr: 'Rue de Béthune, 62260 Auchel', lat: 50.50593, lng: 2.48028 },
+  { nom: 'Distributeur Lillers', ville: 'Lillers', cp: '62190', adr: '1 Rue de Verdun, 62190 Lillers', lat: 50.56023, lng: 2.48837 },
+  { nom: 'Distributeur Divion', ville: 'Divion', cp: '62460', adr: '12 Rue Achille Bodelot, 62460 Divion', lat: 50.46924, lng: 2.50765 },
+  { nom: 'Distributeur Maisnil-lès-Ruitz', ville: 'Maisnil-lès-Ruitz', cp: '62620', adr: '1 Place du 19 Mars 1962, 62620 Maisnil-lès-Ruitz', lat: 50.45354, lng: 2.5839 },
+  { nom: 'Distributeur Hersin-Coupigny', ville: 'Hersin-Coupigny', cp: '62530', adr: '140 Rue Victor Hugo, 62530 Hersin-Coupigny', lat: 50.4497, lng: 2.64225 },
+  { nom: 'Distributeur Nœux-les-Mines', ville: 'Nœux-les-Mines', cp: '62290', adr: '49 Route Nationale, 62290 Nœux-les-Mines', lat: 50.48435, lng: 2.65883 },
+  { nom: 'Distributeur Verquin', ville: 'Verquin', cp: '62131', adr: 'Place Roger Salengro, 62131 Verquin', lat: 50.50037, lng: 2.63676 },
+  { nom: 'Distributeur Béthune – Liebaut', ville: 'Béthune', cp: '62400', adr: '99 Rue du Bois Dérodé, 62400 Béthune', lat: 50.51767, lng: 2.63041 },
+  { nom: 'Distributeur Béthune – Rue de Lille', ville: 'Béthune', cp: '62400', adr: '918 Rue de Lille, 62400 Béthune', lat: 50.52398, lng: 2.65368 }
 ];
 
 (function () {
@@ -269,7 +268,7 @@ var DISTRIBUTEURS = [
     animateToggle = false;
 
     listEl.innerHTML = shown.map(function (d, i) {
-      var dest = (d.lat != null && d.lng != null) ? (d.lat + ',' + d.lng) : d.adr;
+      var dest = d.adr + ', France';
       var maps = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest);
       // Au clic "voir plus/réduire" : seules les cartes nouvellement visibles
       // entrent en fondu, avec un léger décalage — pas de flash sur toute la grille.
