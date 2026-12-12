@@ -1799,3 +1799,30 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .devanture { margin: 0; width: auto; right: 2%; bottom: 14px; height: calc(100% - 82px); max-width: 74%; }
   #kiosque > .chef-coeur { right: 4%; width: clamp(190px, 18vw, 260px); }
 }
+
+/* Hersin : kiosque un peu à gauche, et le logo qui étincelle */
+.devanture-box { position: relative; width: 100%; margin-top: 4px; }
+.devanture-box .devanture { position: static; display: block; width: 100%; height: auto; max-width: none; margin: 0; }
+@media (min-width: 900px) {
+  .devanture-box { position: absolute; right: 9%; bottom: 14px; margin: 0; width: calc((clamp(600px, 56vw, 780px) - 82px) * 1.2864); max-width: 70%; }
+  .page-hero--devanture .page-hero-title { font-size: clamp(48px, 5.4vw, 84px); }
+}
+.etincelles { position: absolute; left: 46%; top: 24.9%; width: 26.3%; height: 28.7%; pointer-events: none;
+  filter: drop-shadow(0 0 5px #ffd54a) drop-shadow(0 0 12px rgba(255,190,40,.9)); }
+.etincelles::before { content: ''; position: absolute; inset: -12%; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255,205,80,.4), transparent); animation: halo 2.4s ease-in-out infinite; }
+.etincelles i { position: absolute; width: var(--t, 15%); aspect-ratio: 1; translate: -50% -50%; background: #fff; scale: 0;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: scintille 1.9s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.etincelles i:nth-child(1) { left: 14%; top: 24%; --t: 19%; }
+.etincelles i:nth-child(2) { left: 78%; top: 8%;  --d: .35s; }
+.etincelles i:nth-child(3) { left: 97%; top: 33%; --t: 21%; --d: .8s; }
+.etincelles i:nth-child(4) { left: 50%; top: 2%;  --t: 11%; --d: 1.15s; }
+.etincelles i:nth-child(5) { left: 8%;  top: 82%; --t: 13%; --d: .55s; }
+.etincelles i:nth-child(6) { left: 66%; top: 92%; --t: 17%; --d: 1.4s; }
+.etincelles i:nth-child(7) { left: 40%; top: 46%; --t: 10%; --d: 1.6s; }
+.etincelles i:nth-child(8) { left: 88%; top: 68%; --t: 12%; --d: .2s; }
+@keyframes scintille { 0%, 55%, 100% { scale: 0; rotate: 0deg; } 27% { scale: 1; rotate: 45deg; } }
+@keyframes halo { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .etincelles { display: none; } }
+@media (min-width: 900px) { .page-hero--devanture .page-hero-title { width: min-content; max-width: none; } }
