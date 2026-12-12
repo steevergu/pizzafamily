@@ -1495,7 +1495,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (max-width: 899px) {
   .hero.hero-visuel { min-height: 0; padding-top: 68px; }
   .hero-visuel::after { content: ''; display: block; aspect-ratio: 16/9; }
-  .hero-visuel .hero-bg { top: 68px; }
+  .hero-visuel .hero-bg { top: 0; }
+  .hero-visuel .hero-logo { top: calc(50% + 26px); }
+  .hero-visuel .hero-rayons { top: calc(50% + 26px); width: 160vw; }
 }
 
 /* liseré rouge + fondu doux au bas de la bannière */
