@@ -1658,3 +1658,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .place-photo.has-hotesse { margin-right: 130px; margin-bottom: 0; }
   .place-photo > img.hotesse { right: -140px; bottom: -28px; width: 60%; }
 }
+
+/* Bandeau penché entier : on réserve la hauteur prise par l'inclinaison (≈ 1,9 % de la largeur de chaque côté) */
+.job-hero .job-ribbon { margin-bottom: calc(1.9vw + 12px); }
+.job-band { padding-top: calc(1.9vw + 16px); }
