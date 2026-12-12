@@ -1470,30 +1470,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   position: absolute; left: 50%; top: 50%; z-index: 1;
   width: min(40vw, 68vh); aspect-ratio: 1; translate: -50% -50%;
   filter: drop-shadow(0 18px 24px rgba(0,0,0,.18));
-  animation: logoBoom 1.15s .35s both, logoFlotte 4s ease-in-out 1.5s infinite;
+  animation: logoZoom 2.2s ease-in-out infinite;
 }
-@keyframes logoBoom {
-  0%   { transform: scale(0) rotate(-25deg); opacity: 0; animation-timing-function: cubic-bezier(.7,0,.9,.4); }
-  38%  { transform: scale(2.1) rotate(7deg); opacity: 1; animation-timing-function: ease-out; }
-  54%  { transform: scale(.82) rotate(-6deg); }
-  68%  { transform: scale(1.2) rotate(4deg); }
-  80%  { transform: scale(.94) rotate(-2deg); }
-  90%  { transform: scale(1.04) rotate(1deg); }
-  100% { transform: none; }
-}
-/* onde de choc + flash, au moment où le logo arrive sur toi */
-.hero-onde, .hero-flash {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-  width: min(40vw, 68vh); aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none;
-}
-.hero-onde { border: 14px solid var(--red); animation: onde .9s .75s ease-out; }
-.hero-onde.o2 { border-color: #FF8A00; border-width: 9px; animation-delay: .92s; }
-.hero-flash { background: radial-gradient(circle, #fff 0%, #ffd23f 35%, rgba(255,138,0,0) 70%); animation: flash .7s .72s ease-out; }
-@keyframes onde { 0% { scale: .5; opacity: 1; } 100% { scale: 3; opacity: 0; } }
-@keyframes flash { 0% { scale: .4; opacity: 1; } 100% { scale: 2.6; opacity: 0; } }
-@keyframes logoFlotte { 50% { transform: translateY(-14px) rotate(-2deg) scale(1.03); } }
-@media (max-width: 899px) { .hero-logo { width: 58vw; } .hero-onde, .hero-flash { width: 58vw; } .hero-rayons { width: 135vw; } }
-@media (prefers-reduced-motion: reduce) { .hero-logo, .hero-onde, .hero-flash { animation: none; } }
+/* le logo zoome et dézoome, les traits suivent le même rythme */
+@keyframes logoZoom { 50% { scale: 1.18; } }
+@keyframes rayonsZoom { 50% { scale: 1.12; } }
+.hero-rayons { animation: rayonsZoom 2.2s ease-in-out infinite; }
+@media (max-width: 899px) { .hero-logo { width: 58vw; } .hero-rayons { width: 135vw; } }
+@media (prefers-reduced-motion: reduce) { .hero-logo, .hero-rayons { animation: none; } }
 .hero-visuel .hero-content { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 899px) {
   .hero.hero-visuel { min-height: 0; padding-top: 68px; }
