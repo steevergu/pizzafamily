@@ -1678,3 +1678,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .place-photo > img.hotesse.livreuse { width: 52%; }
 @media (min-width: 900px) { .place-photo > img.hotesse.livreuse { width: 54%; right: -138px; bottom: -40px; } }
+/* même hauteur que la livreuse (l'image de l'hôtesse est cadrée plus serré) */
+.place-photo > img.hotesse:not(.livreuse) { width: 74%; }
+@media (min-width: 900px) { .place-photo > img.hotesse:not(.livreuse) { width: 80%; right: -160px; bottom: -40px; } }
+@media (min-width: 1200px) { .place-photo > img.hotesse:not(.livreuse) { right: -200px; } }
