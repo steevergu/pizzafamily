@@ -114,8 +114,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   flex-direction: column; gap: 5px; padding: 4px;
 }
 .burger-btn span {
-  display: block; width: 22px; height: 2px;
-  background: var(--white); border-radius: 2px;
+  display: block; width: 24px; height: 3px;
+  background: var(--red); border-radius: 2px;
   transition: transform .25s, opacity .25s;
 }
 .burger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
