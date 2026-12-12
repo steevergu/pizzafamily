@@ -1682,3 +1682,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .place-photo > img.hotesse:not(.livreuse) { width: 74%; }
 @media (min-width: 900px) { .place-photo > img.hotesse:not(.livreuse) { width: 80%; right: -160px; bottom: -40px; } }
 @media (min-width: 1200px) { .place-photo > img.hotesse:not(.livreuse) { right: -200px; } }
+
+/* Photos camion / voiture et personnages agrandis sur ordinateur */
+@media (min-width: 900px) {
+  .split-layout.place-split { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); column-gap: clamp(40px,4vw,48px); }
+  .place-photo.has-hotesse { margin-right: clamp(110px,13vw,160px); }
+  .place-photo > img.hotesse:not(.livreuse) { right: -50%; }
+  .place-photo > img.hotesse.livreuse { right: -38%; }
+}
