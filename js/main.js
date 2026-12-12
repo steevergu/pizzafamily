@@ -247,35 +247,24 @@ var DISTRIBUTEURS = [
     return Math.max(2, cols) * 2;
   }
 
-  /* Mise en avant du distributeur le plus proche, une fois la position connue */
-  var nearEl = document.createElement('div');
-  nearEl.className = 'distrib-nearest';
-  nearEl.hidden = true;
-  nearEl.setAttribute('aria-live', 'polite');
-  listEl.parentNode.insertBefore(nearEl, listEl);
-
-  function showNearest(d, title) {
-    nearEl.hidden = !d || d.km == null;
-    if (nearEl.hidden) return;
-    var maps = d.fiche
-      ? 'https://www.google.com/maps?cid=' + d.fiche
-      : 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(d.adr + ', France');
-    nearEl.innerHTML =
-      '<div><p>' + title + '</p><h3>' + d.nom + '</h3>' +
-      '<span>' + formatDist(d.km) + ' à vol d\'oiseau · ' + d.adr + '</span></div>' +
-      '<a href="' + maps + '" target="_blank" rel="noopener">Y aller →</a>';
-  }
-
   function render() {
     var q = (searchEl.value || '').trim().toLowerCase();
 
     // Un lieu reconnu classe tous les distributeurs par distance, sans filtrer par texte
     var from = searchPos || userPos;
+    var label = searchPos ? searchPos.label : '';
+
+    function matches(d) {
+      return !d.bientot && (d.ville + ' ' + d.cp + ' ' + d.nom + ' ' + d.adr).toLowerCase().indexOf(q) !== -1;
+    }
+    if (!from && q) {
+      var hit = DISTRIBUTEURS.filter(matches)[0];
+      if (hit) { from = hit; label = hit.ville; }
+    }
 
     var items = DISTRIBUTEURS.filter(function (d) {
-      if (searchPos) return !d.bientot;
-      if (!q) return true;
-      return (d.ville + ' ' + d.cp + ' ' + d.nom + ' ' + d.adr).toLowerCase().indexOf(q) !== -1;
+      if (from) return !d.bientot;
+      return q ? matches(d) : true;
     }).map(function (d) {
       var copy = Object.assign({}, d);
       copy.km = (from && d.lat != null && d.lng != null)
@@ -292,10 +281,6 @@ var DISTRIBUTEURS = [
       });
     }
 
-    showNearest(from && items[0], searchPos
-      ? 'Le plus proche ' + de(searchPos.label.replace(/[<>&]/g, ''))
-      : 'Le plus proche de toi');
-
     if (!items.length) {
       statusEl.textContent = '';
       listEl.innerHTML = '<div class="distrib-empty">Aucun distributeur trouvé pour « ' +
@@ -303,21 +288,17 @@ var DISTRIBUTEURS = [
       return;
     }
 
-    if (searchPos) {
-      statusEl.textContent = 'Du plus proche au plus loin ' + de(searchPos.label) + ' (distances à vol d\'oiseau).';
-    } else if (userPos) {
-      statusEl.textContent = items.length + ' distributeur' + (items.length > 1 ? 's' : '') +
-        ', du plus proche au plus loin.';
-    } else if (q) {
-      statusEl.textContent = items.length + ' distributeur' + (items.length > 1 ? 's' : '') + ' trouvé' +
-        (items.length > 1 ? 's' : '') + ' pour « ' + q + ' ».';
+    if (from) {
+      // position trouvée ou recherche : on propose toujours les 3 plus proches
+      statusEl.textContent = 'Les 3 distributeurs les plus proches ' +
+        (label ? de(label) : 'de toi') + ' (distances à vol d\'oiseau).';
     } else {
       var ouverts = items.filter(function (d) { return !d.bientot; }).length;
       statusEl.textContent = ouverts + ' distributeurs ouverts 24h/24. ' +
         'Clique sur « Autour de moi » pour voir les plus proches.';
     }
 
-    var visible = visibleCount();
+    var visible = from ? 3 : visibleCount();
     var hidden  = Math.max(0, items.length - visible);
     var shown   = (expanded || !hidden) ? items : items.slice(0, visible);
     var wasVisible = listEl.__shownCount || 0;
@@ -333,8 +314,11 @@ var DISTRIBUTEURS = [
       // Au clic "voir plus/réduire" : seules les cartes nouvellement visibles
       // entrent en fondu, avec un léger décalage — pas de flash sur toute la grille.
       var isNew = doAnimate && i >= Math.min(wasVisible, shown.length);
-      var animAttr = isNew ? ' class="distrib-card is-entering" style="animation-delay:' + ((i - wasVisible) * 45) + 'ms"' : ' class="distrib-card"';
+      var nearest = from && i === 0;
+      var cls = 'distrib-card' + (nearest ? ' is-nearest' : '') + (isNew ? ' is-entering' : '');
+      var animAttr = ' class="' + cls + '"' + (isNew ? ' style="animation-delay:' + ((i - wasVisible) * 45) + 'ms"' : '');
       return '<article' + animAttr + '>' +
+        (nearest ? '<span class="soon-badge">Le plus proche</span>' : '') +
         '<div class="distrib-card-top">' +
           '<h3>' + d.nom + '</h3>' +
           (d.km != null ? '<span class="distrib-dist">' + formatDist(d.km) + '</span>' : '') +
@@ -352,7 +336,7 @@ var DISTRIBUTEURS = [
     }).join('');
     listEl.__shownCount = shown.length;
 
-    listEl.classList.toggle('is-clipped', !expanded && hidden > 0);
+    listEl.classList.toggle('is-clipped', !from && !expanded && hidden > 0);   // les 3 proposés restent nets
 
     if (!hidden) {
       moreWrap.innerHTML = '';

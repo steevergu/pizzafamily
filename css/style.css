@@ -1623,3 +1623,4 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* ---- Distributeurs à venir : même carte que les autres, avec « Bientôt » ---- */
 .soon-badge { align-self: flex-start; background: var(--red); color: #fff; border-radius: 999px; padding: 6px 16px; font-family: var(--font-d); font-size: 15px; letter-spacing: 1px; }
+.distrib-card.is-nearest, .distrib-card.is-nearest:hover { box-shadow: inset 0 0 0 3px var(--red), var(--card-shadow); }
