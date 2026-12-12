@@ -291,7 +291,7 @@ var DISTRIBUTEURS = [
     if (from) {
       // position trouvée ou recherche : on propose toujours les 3 plus proches
       statusEl.textContent = 'Les 3 distributeurs les plus proches ' +
-        (label ? de(label) : 'de toi') + ' (distances à vol d\'oiseau).';
+        (label ? de(label) : 'de toi') + '.';
     } else {
       var ouverts = items.filter(function (d) { return !d.bientot; }).length;
       statusEl.textContent = ouverts + ' distributeurs ouverts 24h/24. ' +
