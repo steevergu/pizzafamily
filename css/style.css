@@ -1609,3 +1609,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .hero-visuel .hero-rayons { width: 116%; }
   .hero-visuel .hero-logo { width: min(30%, calc(52vh / var(--z, 1))); }
 }
+@media (min-width: 1600px) {
+  .hero-visuel .hero-logo { width: min(36%, calc(64vh / var(--z, 1))); }
+}
