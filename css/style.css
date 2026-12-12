@@ -1831,3 +1831,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .job-band .job-mascotte img { width: min(150px, 44vw); }
 @media (min-width: 900px) { .job-band .job-mascotte img { width: 200px; } }
 @media (min-width: 900px) { .job-band .job-poster { padding-top: 42px; } }
+
+/* Hersin : le duo (plus large que le chef seul) */
+#kiosque > .chef-coeur.duo { width: 114px; top: -92px; }
+@media (min-width: 900px) { #kiosque > .chef-coeur.duo { right: 3%; top: -200px; width: clamp(250px, 24vw, 340px); } }
