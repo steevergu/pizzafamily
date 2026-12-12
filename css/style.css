@@ -1763,3 +1763,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .hero-visuel .hero-rayons { width: max(190vw, 112svh); top: 45%; }
   .hero-visuel .hero-bg::after { height: 20%; }
 }
+
+/* Accueil, bloc « On recrute » : la mascotte au cœur à la place du croquis */
+.job-mascotte img { display: block; width: min(200px, 56vw); height: auto; margin: 0 auto;
+  filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 24px rgba(255,31,31,.45)); }
+@media (min-width: 900px) { .job-mascotte img { width: 270px; margin-bottom: -24px; } }
