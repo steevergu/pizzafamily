@@ -1469,3 +1469,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .hero-visuel::after { content: ''; display: block; aspect-ratio: 16/9; }
   .hero-visuel .hero-bg { top: 68px; }
 }
+
+/* liseré rouge + fondu doux au bas de la bannière */
+.hero-visuel .hero-wave svg { overflow: visible; }
+.hero-visuel .hero-bg::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+  background: linear-gradient(to bottom, rgba(245,245,242,0), rgba(245,245,242,.9) 85%);
+}
+@media (max-width: 899px) {
+  .hero-visuel .wave-line { stroke-width: 4px; }
+  .hero-visuel .hero-wave { order: 2; margin-top: -18px; }
+}
