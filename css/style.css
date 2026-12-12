@@ -1838,3 +1838,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (min-width: 900px) { #kiosque > .chef-coeur.duo { left: 4%; right: auto; top: -250px; width: clamp(240px, 22vw, 340px); } }
 @media (min-width: 900px) and (max-width: 1150px) { #kiosque > .chef-coeur.duo { top: -192px; width: 230px; } }
 @media (min-width: 1350px) and (max-width: 1599px) { #kiosque > .chef-coeur.duo { top: -276px; } }
+/* Hersin : « Ton kiosque à Hersin » descend sous le duo, quelle que soit la taille d'écran */
+@media (min-width: 900px) {
+  #kiosque { --duo-w: clamp(240px, 22vw, 340px); --duo-top: -250px; }
+  #kiosque > .chef-coeur.duo { width: var(--duo-w); top: var(--duo-top); }
+  #kiosque > .split-layout { margin-top: max(0px, calc(var(--duo-w) * 1.12 + var(--duo-top) - 20px)); }
+}
+@media (min-width: 900px) and (max-width: 1150px) { #kiosque { --duo-w: 230px; --duo-top: -192px; } }
+@media (min-width: 1350px) and (max-width: 1599px) { #kiosque { --duo-top: -276px; } }
