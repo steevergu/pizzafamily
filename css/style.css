@@ -1507,3 +1507,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .hero-visuel .wave-line { stroke-width: 4px; }
   .hero-visuel .hero-wave { order: 2; margin-top: -18px; }
 }
+
+/* barre du haut pleine : rien ne transparaît derrière */
+.nav-pill { background: var(--red); }
