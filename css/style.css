@@ -1327,7 +1327,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     padding: 14px; border-radius: 22px; background: var(--red); color: var(--white);
     box-shadow: 0 10px 24px rgba(255,31,31,.28);
   }
-  .app-card-phones { width: 82px; height: auto; flex: none; }
+  .app-card-phones { width: 130px; height: auto; flex: none; margin: 0 -18px 0 -22px; }
   .app-card-body { flex: 1; min-width: 0; }
   .app-card-body p { font-size: 16px; font-weight: 800; font-style: italic; margin-bottom: 8px; }
   .app-card-stores { display: flex; gap: 8px; }
@@ -1566,7 +1566,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .section-title-italic { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.04; }
 .section-lead { font-size: 16px; }
 .app-promo-section .btn-hero, .section-header .order-main { min-height: 56px; padding: 14px 30px; font-size: 19px; }
-.app-promo-visual img { max-height: 500px; width: auto; max-width: 100%; margin: 0 auto; }
+.app-promo-section { overflow: hidden; }
+.app-promo-visual { min-width: 0; }
+.app-promo-visual img { width: 138%; max-width: none; margin: 0 0 0 -27%; }
 
 /* Livraison / Camion / Kiosque */
 .section-header .order-main, .section-header .order-phone { max-width: 440px; }
