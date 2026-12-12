@@ -1628,3 +1628,23 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .distrib-card.is-nearest, .distrib-card.is-nearest:hover { box-shadow: inset 0 0 0 3px var(--red), var(--card-shadow); }
 .footer-soon { color: var(--ink); font-size: 15px; }
 .footer-soon small { margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; }
+
+/* ---- Bannière Distributeurs : photo nette, sans voile, texte sur fond rouge ---- */
+.distrib-hero { background: var(--red); min-height: 0; padding-top: 72px; justify-content: flex-start; }
+.distrib-hero .page-hero-bg { position: relative; inset: auto; aspect-ratio: 1500 / 1300;
+  background: url('../img/distributeur.jpg') center / cover no-repeat; }
+.distrib-hero .hero-overlay { display: none; }
+.distrib-hero .page-hero-content { padding-top: 24px; }
+.distrib-hero .page-hero-btn { background: #fff; color: var(--red); }
+@media (min-width: 900px) {
+  .distrib-hero { min-height: clamp(500px, 76vh, 660px); padding-top: 0; justify-content: center; }
+  .distrib-hero .page-hero-bg { position: absolute; top: 0; bottom: 0; right: 0; width: 58%; aspect-ratio: auto; background-position: center 35%; }
+  .distrib-hero .page-hero-content { padding-top: 60px; padding-bottom: 40px; }
+  .distrib-hero .page-hero-content > * { max-width: 36%; }
+  .distrib-hero .page-hero-title { font-size: clamp(40px, 5vw, 84px); }
+  .distrib-hero .page-hero-btn { max-width: none; align-self: flex-start; }
+  .distrib-hero .hero-wave { position: absolute; left: 0; right: 0; bottom: 0; }
+}
+/* en-tête posé sur le rouge de cette page : burger blanc, barre détourée */
+body:has(.distrib-hero) .site-header:not(.scrolled) .burger-btn span { background: #fff; }
+body:has(.distrib-hero) .nav-pill { box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
