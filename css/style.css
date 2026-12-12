@@ -1693,3 +1693,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* mascotte « cœur » : image plus haute, on la réduit pour garder la hauteur du bloc */
 .job-hotesse img { width: min(220px, 60vw); }
 @media (min-width: 900px) { .job-hotesse img { width: 100%; max-width: 340px; } }
+/* Recrutement : la banderole doit être visible dès l'arrivée, le bloc s'adapte à la hauteur de l'écran */
+.job-hero { padding-top: 72px; }
+.job-hero .job-poster { padding-top: 6px; padding-bottom: 18px; row-gap: 8px; }
+.job-hotesse img { width: auto; max-width: 100%; height: clamp(120px, calc(100svh - 580px), 260px); }
+.job-hero .job-ribbon { margin-bottom: 14px; }
+@media (min-width: 900px) {
+  .job-hero .job-poster { padding-top: 8px; padding-bottom: 20px; }
+  .job-hotesse img { width: auto; max-width: 100%; height: clamp(240px, calc(100vh / var(--z, 1) - 230px), 440px); }
+  .job-hero .job-ribbon { margin-bottom: calc(1.9vw + 8px); }
+}
