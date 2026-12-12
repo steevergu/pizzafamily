@@ -1416,3 +1416,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .hero { min-height: calc(100dvh / var(--z)); } /* les hauteurs d'écran ne doivent pas être agrandies deux fois */
   .page-hero { min-height: clamp(380px, calc(58vh / var(--z)), 540px); }
 }
+
+/* ---- Barre du haut allongée (ordinateur) ---- */
+@media (min-width: 1100px) {
+  .header-inner { grid-template-columns: minmax(130px, 1fr) minmax(auto, 960px) minmax(130px, 1fr); }
+  .nav-pill { grid-column: 2; width: 100%; justify-content: space-between; }
+}
