@@ -1709,3 +1709,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (min-width: 900px) {
   .job-hotesse img { margin-top: 0; margin-bottom: 0; height: clamp(230px, calc(100vh / var(--z, 1) - 260px), 410px); transform: translateY(44px); }
 }
+
+/* ---- Distributeurs : toit bien visible, le voile et le texte restent en bas ---- */
+.page-hero.page-hero--cadre { min-height: 450px; }
+.page-hero--cadre .hero-overlay { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, transparent 16%, transparent 34%, rgba(0,0,0,.62) 60%, rgba(0,0,0,.84) 100%); }
+.page-hero--cadre .page-hero-content { padding-bottom: 54px; }
+.page-hero--cadre .page-hero-title { font-size: clamp(38px, 5.4vw, 76px); }
+.page-hero--cadre .page-hero-sub { margin-top: 8px; }
+.page-hero--cadre .page-hero-btn { margin-top: 14px; }
+@media (min-width: 900px) {
+  .page-hero.page-hero--cadre { min-height: min(max(560px, 48vw), calc(100svh / var(--z, 1) - 40px), 700px); }
+  .page-hero--cadre .page-hero-content { padding-bottom: 76px; }
+}
