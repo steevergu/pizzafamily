@@ -1778,3 +1778,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .job-band .job-text li { font-size: 12px; padding: 5px 9px; }
   .job-band .job-text ul { gap: 6px; }
 }
+
+/* Hersin : la devanture détourée posée sur un fond nuit */
+.page-hero.page-hero--devanture { min-height: 0; background: radial-gradient(75% 65% at 62% 60%, rgba(255,31,31,.42), transparent 70%), var(--ink); }
+.devanture { display: block; width: 96%; height: auto; margin: 4px auto 0; }
+.page-hero--devanture .page-hero-content { padding-top: 14px; padding-bottom: 56px; }
+@media (min-width: 900px) {
+  .page-hero.page-hero--devanture { min-height: clamp(520px, 46vw, 640px); }
+  .devanture { position: absolute; margin: 0; right: 10%; bottom: 18px; width: auto; height: calc(100% - 96px); max-width: 62%; object-fit: contain; object-position: right bottom; }
+  .page-hero--devanture .page-hero-content { position: relative; z-index: 2; margin-block: auto; padding-top: 0; padding-bottom: 0; }
+  .page-hero--devanture .page-hero-content > * { max-width: 34%; }
+  .page-hero--devanture .page-hero-title { font-size: clamp(48px, 6vw, 92px); }
+  .page-hero--devanture { justify-content: flex-start !important; }
+  .page-hero--devanture .hero-wave { position: relative; z-index: 3; width: 100%; }
+}
