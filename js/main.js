@@ -80,7 +80,7 @@
   var schedules = {
     /* clés = jour JS (0 = dimanche … 6 = samedi), minutes depuis minuit */
     kiosque:   { 0:[1110,1290], 1:null,        2:[1110,1290], 3:[1110,1290], 4:[1110,1290], 5:[1110,1320], 6:[1110,1320] },
-    livraison: { 0:[1110,1290], 1:[1110,1290], 2:null,        3:null,        4:[1110,1290], 5:[1110,1290], 6:[1110,1320] }
+    livraison: { 0:null,        1:null,        2:null,        3:null,        4:[1110,1290], 5:[1110,1350], 6:[1110,1350] }
   };
   var dayNames = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
   function fmtMin(m) { var h = Math.floor(m / 60), mm = m % 60; return h + 'h' + (mm < 10 ? '0' + mm : mm); }
