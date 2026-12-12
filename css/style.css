@@ -1846,3 +1846,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 @media (min-width: 900px) and (max-width: 1150px) { #kiosque { --duo-w: 230px; --duo-top: -192px; } }
 @media (min-width: 1350px) and (max-width: 1599px) { #kiosque { --duo-top: -276px; } }
+/* Hersin téléphone : comme sur ordinateur, le duo à gauche sous le titre */
+@media (max-width: 899px) {
+  #kiosque > .chef-coeur.duo { left: 14px; right: auto; top: -68px; width: clamp(160px, 46vw, 210px); }
+  #kiosque > .split-layout { margin-top: max(0px, calc(clamp(160px, 46vw, 210px) * 1.12 - 102px)); }
+}
