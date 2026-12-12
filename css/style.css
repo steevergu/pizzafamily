@@ -1703,3 +1703,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .job-hotesse img { width: auto; max-width: 100%; height: clamp(240px, calc(100vh / var(--z, 1) - 230px), 440px); }
   .job-hero .job-ribbon { margin-bottom: calc(1.9vw + 8px); }
 }
+/* mascotte descendue vers la banderole, un peu plus petite */
+.job-hero .job-ribbon { position: relative; z-index: 3; }
+.job-hotesse img { margin-top: 12px; margin-bottom: -6px; }
+@media (min-width: 900px) {
+  .job-hotesse img { margin-top: 0; margin-bottom: 0; height: clamp(230px, calc(100vh / var(--z, 1) - 260px), 410px); transform: translateY(44px); }
+}
