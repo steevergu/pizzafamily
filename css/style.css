@@ -1549,3 +1549,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 #kiosque .place-actions .place-route { flex: 1; justify-content: center; text-align: center; border: 2px solid var(--ink); border-radius: 999px; padding: 14px 20px; color: var(--ink); }
 #kiosque .place-actions .place-route:hover { background: var(--ink); color: #fff; }
 #kiosque .place-actions { margin-top: 16px; }
+
+/* téléphone juste sous le bouton Commander, donc avant les horaires */
+.section-header .order-phone { margin-top: 16px; }
