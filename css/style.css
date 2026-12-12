@@ -1792,3 +1792,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .page-hero--devanture { justify-content: flex-start !important; }
   .page-hero--devanture .hero-wave { position: relative; z-index: 3; width: 100%; }
 }
+/* kiosque agrandi */
+.devanture { width: 100%; }
+@media (min-width: 900px) {
+  .page-hero.page-hero--devanture { min-height: clamp(600px, 56vw, 780px); }
+  .devanture { margin: 0; width: auto; right: 2%; bottom: 14px; height: calc(100% - 82px); max-width: 74%; }
+  #kiosque > .chef-coeur { right: 4%; width: clamp(190px, 18vw, 260px); }
+}
