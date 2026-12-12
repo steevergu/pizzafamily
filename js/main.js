@@ -491,24 +491,21 @@ document.querySelectorAll('.social-arrow').forEach(function (arrow) {
   });
 });
 
-/* ── Mobile : invite à choisir une section, jusqu'au premier défilement ── */
+/* ── Mobile : « Choisis ta team » et barre qui bouge, tant qu'on est en haut de la page ── */
 (function () {
   var hint = document.querySelector('.tab-hint');
   var bar = document.querySelector('.tabbar');
-  if (!hint || !bar || window.scrollY > 40) return;
-  function stop() {
-    hint.classList.remove('show');
-    bar.classList.remove('is-hinting');
-    clearTimeout(start);
-    window.removeEventListener('scroll', onScroll);
+  if (!hint || !bar) return;
+  function update() {
+    var enHaut = window.scrollY <= 40;
+    hint.classList.toggle('show', enHaut);
+    bar.classList.toggle('is-hinting', enHaut);
   }
-  function onScroll() { if (window.scrollY > 40) stop(); }
-  var start = setTimeout(function () {
-    hint.classList.add('show');
-    bar.classList.add('is-hinting');
+  setTimeout(function () {
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('pageshow', update);
   }, 900);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  bar.addEventListener('click', stop);
 })();
 
 /* ---- Recrutement : candidature envoyée par la messagerie du visiteur ---- */

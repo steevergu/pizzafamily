@@ -1734,3 +1734,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* Voile très léger côté titre + ombre portée plus marquée */
 .page-hero:not(.is-brand) .hero-overlay { display: block; background: linear-gradient(to right, rgba(0,0,0,.36) 0%, rgba(0,0,0,.18) 45%, transparent 75%); }
 .page-hero:not(.is-brand) .page-hero-title { text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 5px 10px rgba(0,0,0,.6), 0 10px 36px rgba(0,0,0,.65); }
+
+/* Accents des grands titres (é) : un peu de place au-dessus pour qu'iPhone ne les rogne pas */
+.section-title-italic, .page-hero-title { padding-top: .12em; margin-top: -.12em; }
