@@ -1603,3 +1603,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .social-head h2 { font-size: clamp(24px, 2.8vw, 38px); }
 .social-head img { width: clamp(72px, 8vw, 104px); }
+
+/* Grands écrans : traits et logo proportionnels à la bannière (sans double agrandissement) */
+@media (min-width: 900px) {
+  .hero-visuel .hero-rayons { width: 116%; }
+  .hero-visuel .hero-logo { width: min(30%, calc(52vh / var(--z, 1))); }
+}
