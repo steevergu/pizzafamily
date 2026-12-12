@@ -1693,3 +1693,19 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* mascotte « cœur » : image plus haute, on la réduit pour garder la hauteur du bloc */
 .job-hotesse img { width: min(220px, 60vw); }
 @media (min-width: 900px) { .job-hotesse img { width: 100%; max-width: 340px; } }
+
+/* ---- Distributeurs : la borne en entier (toit compris), sans voile sombre dessus ---- */
+.page-hero.page-hero--distrib { min-height: 0; background: radial-gradient(70% 60% at 0% 100%, rgba(255,31,31,.32), transparent 70%), var(--ink); }
+.distrib-photo { display: block; width: 100%; height: auto; }
+.page-hero--distrib .page-hero-content { padding-top: 22px; }
+@media (min-width: 900px) {
+  .page-hero.page-hero--distrib { min-height: clamp(580px, 54vw, 720px); justify-content: flex-start; }
+  .page-hero--distrib .page-hero-content { margin-block: auto; }
+  .page-hero--distrib .hero-wave { position: relative; z-index: 1; width: 100%; }
+  .distrib-photo { position: absolute; right: 0; top: 70px; width: auto; height: calc(100% - 140px); max-width: 62%;
+    object-fit: cover; object-position: center top; border-radius: var(--card-radius) 0 0 var(--card-radius); }
+  .page-hero--distrib .page-hero-content { padding-top: 0; padding-bottom: 0; }
+  .page-hero--distrib .page-hero-content > * { max-width: 36%; }
+  .page-hero--distrib .page-hero-title { font-size: clamp(42px, 5.2vw, 76px); line-height: 1; }
+  .page-hero--distrib .page-hero-btn { max-width: none; }
+}
