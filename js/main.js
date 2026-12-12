@@ -185,6 +185,43 @@ var DISTRIBUTEURS = [
   if (!listEl) return;
 
   var userPos = null;
+  var searchPos = null;   // commune ou code postal tapé : { lat, lng, label }
+
+  /* Position d'un code postal ou d'une commune (API publique geo.api.gouv.fr).
+     Résout null si la saisie n'est pas un lieu reconnu. */
+  var placeCache = {};
+  function simplify(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim()
+      .replace(/\bste\b/g, 'sainte').replace(/\bst\b/g, 'saint');
+  }
+  function locate(q) {
+    var isCp = /^\d{5}$/.test(q);
+    if (!isCp && (/\d/.test(q) || q.length < 3)) return Promise.resolve(null);
+    if (q in placeCache) return Promise.resolve(placeCache[q]);
+    var url = 'https://geo.api.gouv.fr/communes?fields=nom,centre,population&' +
+      (isCp ? 'codePostal=' + q : 'boost=population&limit=5&nom=' + encodeURIComponent(q));
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (list) {
+      if (!isCp) list = list.filter(function (c) { return simplify(c.nom) === simplify(q); }).slice(0, 1);
+      var place = null;
+      if (list.length) {
+        // plusieurs communes partagent le code postal : la plus peuplée sert de repère
+        var main = list.sort(function (a, b) { return (b.population || 0) - (a.population || 0); })[0];
+        place = { lat: main.centre.coordinates[1], lng: main.centre.coordinates[0],
+                  label: isCp ? main.nom + ' (' + q + ')' : main.nom };
+      }
+      placeCache[q] = place;
+      return place;
+    });
+  }
+
+  // « de Lens » mais « d’Arras »
+  function de(label) {
+    return (/^[aeiouyàâéèêîïôûh]/i.test(label) ? 'd’' : 'de ') + label;
+  }
 
   function distanceKm(a, b, c, d) {
     var R = 6371, toRad = Math.PI / 180;
@@ -217,12 +254,14 @@ var DISTRIBUTEURS = [
   nearEl.setAttribute('aria-live', 'polite');
   listEl.parentNode.insertBefore(nearEl, listEl);
 
-  function showNearest(d) {
+  function showNearest(d, title) {
     nearEl.hidden = !d || d.km == null;
     if (nearEl.hidden) return;
-    var maps = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(d.lat + ',' + d.lng);
+    var maps = d.fiche
+      ? 'https://www.google.com/maps?cid=' + d.fiche
+      : 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(d.adr + ', France');
     nearEl.innerHTML =
-      '<div><p>Le plus proche de toi</p><h3>' + d.nom + '</h3>' +
+      '<div><p>' + title + '</p><h3>' + d.nom + '</h3>' +
       '<span>' + formatDist(d.km) + ' à vol d\'oiseau · ' + d.adr + '</span></div>' +
       '<a href="' + maps + '" target="_blank" rel="noopener">Y aller →</a>';
   }
@@ -230,18 +269,22 @@ var DISTRIBUTEURS = [
   function render() {
     var q = (searchEl.value || '').trim().toLowerCase();
 
+    // Un lieu reconnu classe tous les distributeurs par distance, sans filtrer par texte
+    var from = searchPos || userPos;
+
     var items = DISTRIBUTEURS.filter(function (d) {
+      if (searchPos) return !d.bientot;
       if (!q) return true;
       return (d.ville + ' ' + d.cp + ' ' + d.nom + ' ' + d.adr).toLowerCase().indexOf(q) !== -1;
     }).map(function (d) {
       var copy = Object.assign({}, d);
-      copy.km = (userPos && d.lat != null && d.lng != null)
-        ? distanceKm(userPos.lat, userPos.lng, d.lat, d.lng)
+      copy.km = (from && d.lat != null && d.lng != null)
+        ? distanceKm(from.lat, from.lng, d.lat, d.lng)
         : null;
       return copy;
     });
 
-    if (userPos) {
+    if (from) {
       items.sort(function (x, y) {
         if (x.km == null) return 1;
         if (y.km == null) return -1;
@@ -249,16 +292,20 @@ var DISTRIBUTEURS = [
       });
     }
 
-    showNearest(userPos && items[0]);
+    showNearest(from && items[0], searchPos
+      ? 'Le plus proche ' + de(searchPos.label.replace(/[<>&]/g, ''))
+      : 'Le plus proche de toi');
 
     if (!items.length) {
       statusEl.textContent = '';
       listEl.innerHTML = '<div class="distrib-empty">Aucun distributeur trouvé pour « ' +
-        q.replace(/[<>&]/g, '') + ' ». Essaie une autre ville ou un code postal.</div>';
+        q.replace(/[<>&]/g, '') + ' ». Tape le nom complet de ta commune ou ton code postal.</div>';
       return;
     }
 
-    if (userPos) {
+    if (searchPos) {
+      statusEl.textContent = 'Du plus proche au plus loin ' + de(searchPos.label) + ' (distances à vol d\'oiseau).';
+    } else if (userPos) {
       statusEl.textContent = items.length + ' distributeur' + (items.length > 1 ? 's' : '') +
         ', du plus proche au plus loin.';
     } else if (q) {
@@ -328,6 +375,9 @@ var DISTRIBUTEURS = [
     statusEl.textContent = 'Recherche de ta position…';
     navigator.geolocation.getCurrentPosition(function (pos) {
       userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      searchPos = null;
+      searchEl.value = '';
+      searchSeq++;
       geoBtn.disabled = false;
       expanded = false;
       render();
@@ -337,7 +387,23 @@ var DISTRIBUTEURS = [
     }, { timeout: 8000 });
   });
 
-  searchEl.addEventListener('input', function () { expanded = false; render(); });
+  var searchTimer, searchSeq = 0;
+  searchEl.addEventListener('input', function () {
+    var q = searchEl.value.trim();
+    var seq = ++searchSeq;
+    clearTimeout(searchTimer);
+    expanded = false;
+    searchPos = null;
+    if (q) userPos = null;
+    render();
+    searchTimer = setTimeout(function () {
+      locate(q).then(function (place) {
+        if (seq !== searchSeq || !place) return;   // saisie modifiée entre-temps
+        searchPos = place;
+        render();
+      }).catch(function () {});   // réseau indisponible : la recherche par texte reste affichée
+    }, 300);
+  });
 
   // Bouton "voir plus / réduire" (délégation : le bouton est re-créé à chaque rendu)
   moreWrap.addEventListener('click', function (e) {
