@@ -1458,3 +1458,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .footer-social-link { background: var(--red); color: #fff; }
 .footer-social-link:hover { background: var(--ink); color: #fff; }
 .footer-col li a:hover, .footer-legal a:hover { color: var(--red); text-decoration: underline; }
+
+/* ---- Bannière d'accueil : visuel avec le logo intégré (retirer la classe hero-visuel pour revenir à la photo) ---- */
+.hero-visuel { background: #fff; }
+.hero-visuel .hero-overlay { display: none; }
+.hero-visuel .hero-slide { animation: none; }
+.hero-visuel .hero-content { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 899px) {
+  .hero.hero-visuel { min-height: 0; padding-top: 68px; }
+  .hero-visuel::after { content: ''; display: block; aspect-ratio: 16/9; }
+  .hero-visuel .hero-bg { top: 68px; }
+}
