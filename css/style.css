@@ -1743,3 +1743,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   filter: drop-shadow(0 8px 14px rgba(25,25,25,.3)); }
 .kiosque-section { position: relative; }
 @media (min-width: 900px) { #kiosque > .chef-coeur { right: 13%; top: -190px; width: clamp(200px, 20vw, 290px); } }
+
+/* Barre du bas : les icônes sautillent en boucle, partout dans la page */
+@media (max-width: 899px) {
+  .tabbar a svg { animation: tabHop 2.2s ease-in-out infinite; }
+  .tabbar a:nth-child(2) svg { animation-delay: .14s; }
+  .tabbar a:nth-child(3) svg { animation-delay: .28s; }
+  .tabbar a:nth-child(4) svg { animation-delay: .42s; }
+  .tabbar a:nth-child(5) svg { animation-delay: .56s; }
+}
+@media (prefers-reduced-motion: reduce) { .tabbar a svg { animation: none; } }
