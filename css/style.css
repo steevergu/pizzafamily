@@ -1835,3 +1835,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* Hersin : le duo (plus large que le chef seul) */
 #kiosque > .chef-coeur.duo { width: 114px; top: -92px; }
 @media (min-width: 900px) { #kiosque > .chef-coeur.duo { right: 11%; top: -200px; width: clamp(250px, 24vw, 340px); } }
+@media (min-width: 900px) { #kiosque > .chef-coeur.duo { left: 4%; right: auto; top: -250px; width: clamp(240px, 22vw, 340px); } }
+@media (min-width: 900px) and (max-width: 1150px) { #kiosque > .chef-coeur.duo { top: -192px; width: 230px; } }
+@media (min-width: 1350px) and (max-width: 1599px) { #kiosque > .chef-coeur.duo { top: -276px; } }
