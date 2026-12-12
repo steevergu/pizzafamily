@@ -465,7 +465,7 @@ var DISTRIBUTEURS = [
     ].filter(function (l) { return l !== null; }).join('\n');
 
     var subject = 'Demande événementiel — ' + nom;
-    var mailto = 'mailto:contact@pizzafamily.fr'
+    var mailto = 'mailto:contact@pizzafamilyhdf.fr'
       + '?subject=' + encodeURIComponent(subject)
       + '&body=' + encodeURIComponent(lines);
     window.location.href = mailto;
@@ -532,7 +532,7 @@ document.querySelectorAll('.social-arrow').forEach(function (arrow) {
       'Fichiers à joindre à cet email : ' + (Array.from(form.querySelectorAll('input[type="file"]'))
         .map(function (i) { return i.files[0] && i.files[0].name; }).filter(Boolean).join(', ') || 'CV et lettre de motivation')
     ].join('\n');
-    window.location.href = 'mailto:pizzafamily62@gmail.com'
+    window.location.href = 'mailto:contact@pizzafamilyhdf.fr'
       + '?subject=' + encodeURIComponent('Candidature - ' + v('poste') + ' - ' + v('nom'))
       + '&body=' + encodeURIComponent(body);
   });
