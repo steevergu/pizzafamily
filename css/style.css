@@ -1531,3 +1531,5 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .order-phone .num { font-size: 20px; font-weight: 800; color: var(--red); }
 .order-phone .tip { font-size: 14px; line-height: 1.4; color: #444; }
 .order-phone .tip b { display: inline-block; min-width: 22px; text-align: center; border-radius: 6px; background: var(--red); color: #fff; }
+
+.livraison-section.camion-section { padding-top: 0; }
