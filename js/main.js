@@ -140,12 +140,12 @@ var DISTRIBUTEURS = [
   /* Adresses fournies par le client, classées d'ouest en est depuis Aubin-Saint-Vaast.
      lat / lng : position approchée, utilisée seulement pour le tri « autour de moi ».
      « fiche » ouvre la fiche Google de la machine ; sans elle, l'itinéraire va à l'adresse écrite. */
-  { nom: 'Distributeur Aubin-Saint-Vaast', ville: 'Aubin-Saint-Vaast', cp: '62140', adr: '253 Route Nationale, 62140 Aubin-Saint-Vaast', lat: 50.39113, lng: 1.97368, fiche: '5704680820724212569' },
+  { nom: 'Distributeur Aubin-Saint-Vaast', especes: true, ville: 'Aubin-Saint-Vaast', cp: '62140', adr: '253 Route Nationale, 62140 Aubin-Saint-Vaast', lat: 50.39113, lng: 1.97368, fiche: '5704680820724212569' },
   { nom: 'Distributeur Hesdin-la-Forêt', ville: 'Hesdin-la-Forêt', cp: '62140', adr: '11 Avenue de Boulogne, 62140 Hesdin-la-Forêt', lat: 50.3715, lng: 2.02984, fiche: '1530382122622494721' },
   { nom: 'Distributeur Le Boisle', ville: 'Le Boisle', cp: '80150', adr: '48 Route Nationale, 80150 Le Boisle', lat: 50.2737, lng: 1.98608, fiche: '3468597741714922623' },
   { nom: 'Distributeur Fontaine-l’Étalon', ville: 'Fontaine-l’Étalon', cp: '62390', adr: 'Arrêt de bus de la mairie, Rue Principale, 62390 Fontaine-l’Étalon', lat: 50.30492, lng: 2.06394 },
   { nom: 'Distributeur Le Parcq', ville: 'Le Parcq', cp: '62770', adr: '22 Route Nationale, 62770 Le Parcq', lat: 50.37868, lng: 2.09782, fiche: '621489680962430178' },
-  { nom: 'Distributeur Auchy-lès-Hesdin', ville: 'Auchy-lès-Hesdin', cp: '62770', adr: '2 Rue d’Hesdin, 62770 Auchy-lès-Hesdin', lat: 50.39648, lng: 2.103, fiche: '602195767194179920' },
+  { nom: 'Distributeur Auchy-lès-Hesdin', especes: true, ville: 'Auchy-lès-Hesdin', cp: '62770', adr: '2 Rue d’Hesdin, 62770 Auchy-lès-Hesdin', lat: 50.39648, lng: 2.103, fiche: '602195767194179920' },
   { nom: 'Distributeur Blangy-sur-Ternoise', ville: 'Blangy-sur-Ternoise', cp: '62770', adr: 'Place du Maréchal Leclerc, 62770 Blangy-sur-Ternoise', lat: 50.42264, lng: 2.17069 },
   { nom: 'Distributeur Anvin', ville: 'Anvin', cp: '62134', adr: 'Rue d’Hesdin, 62134 Anvin', lat: 50.44731, lng: 2.24803, fiche: '10100028478796083230' },
   { nom: 'Distributeur Humières', ville: 'Humières', cp: '62130', adr: '62 Route Nationale, 62130 Humières', lat: 50.39152, lng: 2.21, fiche: '10194153609681712072' },
@@ -163,7 +163,7 @@ var DISTRIBUTEURS = [
   { nom: 'Distributeur Hersin-Coupigny', ville: 'Hersin-Coupigny', cp: '62530', adr: '140 Rue Victor Hugo, 62530 Hersin-Coupigny', lat: 50.4497, lng: 2.64225 },
   { nom: 'Distributeur Nœux-les-Mines', ville: 'Nœux-les-Mines', cp: '62290', adr: '49 Route Nationale, 62290 Nœux-les-Mines', lat: 50.48435, lng: 2.65883 },
   { nom: 'Distributeur Verquin', ville: 'Verquin', cp: '62131', adr: 'Place Roger Salengro, 62131 Verquin', lat: 50.50037, lng: 2.63676, fiche: '9885577281734619520' },
-  { nom: 'Distributeur Béthune – Liebaut', ville: 'Béthune', cp: '62400', adr: '99 Rue du Bois Dérodé, 62400 Béthune', lat: 50.51767, lng: 2.63041 },
+  { nom: 'Distributeur Béthune – Liebaut', especes: true, ville: 'Béthune', cp: '62400', adr: '99 Rue du Bois Dérodé, 62400 Béthune', lat: 50.51767, lng: 2.63041 },
   { nom: 'Distributeur Béthune – Rue de Lille', ville: 'Béthune', cp: '62400', adr: '918 Rue de Lille, 62400 Béthune', lat: 50.52398, lng: 2.65368, fiche: '1548176995106514139' },
 
   /* --- Prochaines installations (modèle à remplir) ---
@@ -327,7 +327,10 @@ var DISTRIBUTEURS = [
         '<div class="distrib-tags">' +
           '<span class="distrib-tag">24h/24 · 7j/7</span>' +
           '<span class="distrib-tag">Chaude en 3 min</span>' +
+          '<span class="distrib-tag">Froide en 30 sec</span>' +
           '<span class="distrib-tag">CB &amp; sans contact</span>' +
+          '<span class="distrib-tag">Tickets restaurant</span>' +
+          (d.especes ? '<span class="distrib-tag">Espèces</span>' : '') +
         '</div>' +
         (d.bientot
           ? '<span class="soon-badge">Bientôt</span>'
