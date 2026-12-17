@@ -329,7 +329,7 @@ var DISTRIBUTEURS = [
           '<span class="distrib-tag">Chaude en 3 min</span>' +
           '<span class="distrib-tag">Froide en 30 sec</span>' +
           '<span class="distrib-tag">CB &amp; sans contact</span>' +
-          '<span class="distrib-tag">Tickets restaurant</span>' +
+          '<span class="distrib-tag">Carte tickets resto</span>' +
           (d.especes ? '<span class="distrib-tag">Espèces</span>' : '') +
         '</div>' +
         (d.bientot
